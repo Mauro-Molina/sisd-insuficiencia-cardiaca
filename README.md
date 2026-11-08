@@ -4,7 +4,7 @@ Trabajo de Curso de **Inteligencia Artificial y Aprendizaje Automático**: Unive
 
 | | |
 |---|---|
-| **Equipo** | Mauro Molina Mazón (líder) · Lais Gómez Mollineda |
+| **Equipo** | Mauro Molina Mazón (líder) · Lais Gómez Mollineda · Liz Judith Laborit García · Omar Serpa Prieto |
 | **Grupo** | FTE |
 | **Profesor** | M.Sc. Angel Alberto Vazquez Sánchez |
 
