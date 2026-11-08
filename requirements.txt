@@ -1,0 +1,10 @@
+# Versiones con las que se generaron los resultados del informe (Python 3.13)
+numpy>=2.0,<3
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.6
+scikit-fuzzy==0.5.0
+networkx>=3.0        # dependencia de scikit-fuzzy
+matplotlib>=3.9
+jupyter>=1.0         # solo para el notebook de demostración
+pytest>=8.0          # solo para las pruebas

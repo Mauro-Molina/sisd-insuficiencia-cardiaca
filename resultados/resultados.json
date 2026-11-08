@@ -1,0 +1,450 @@
+{
+ "datos": {
+  "n": 299,
+  "eventos": 96,
+  "prevalencia": 0.3211,
+  "faltantes": 0,
+  "atipicos_iqr": {
+   "age": 0,
+   "creatinine_phosphokinase": 29,
+   "ejection_fraction": 2,
+   "platelets": 21,
+   "serum_creatinine": 29,
+   "serum_sodium": 4
+  }
+ },
+ "modulo1": {
+  "cv": [
+   {
+    "modelo": "Regresión logística",
+    "f1": 0.6544,
+    "f1_std": 0.0775,
+    "recall": 0.7252,
+    "recall_std": 0.1077,
+    "precision": 0.6039,
+    "precision_std": 0.0823,
+    "accuracy": 0.7534,
+    "accuracy_std": 0.0598,
+    "balanced_accuracy": 0.746,
+    "balanced_accuracy_std": 0.0624,
+    "roc_auc": 0.7856,
+    "roc_auc_std": 0.0623
+   },
+   {
+    "modelo": "SVM (RBF)",
+    "f1": 0.6337,
+    "f1_std": 0.0766,
+    "recall": 0.684,
+    "recall_std": 0.1105,
+    "precision": 0.5975,
+    "precision_std": 0.0776,
+    "accuracy": 0.7466,
+    "accuracy_std": 0.054,
+    "balanced_accuracy": 0.7303,
+    "balanced_accuracy_std": 0.0614,
+    "roc_auc": 0.7967,
+    "roc_auc_std": 0.0536
+   },
+   {
+    "modelo": "Random Forest",
+    "f1": 0.6528,
+    "f1_std": 0.0738,
+    "recall": 0.6838,
+    "recall_std": 0.11,
+    "precision": 0.636,
+    "precision_std": 0.0855,
+    "accuracy": 0.7667,
+    "accuracy_std": 0.0525,
+    "balanced_accuracy": 0.7451,
+    "balanced_accuracy_std": 0.0564,
+    "roc_auc": 0.7837,
+    "roc_auc_std": 0.0619
+   },
+   {
+    "modelo": "Gradient Boosting",
+    "f1": 0.5537,
+    "f1_std": 0.0898,
+    "recall": 0.5043,
+    "recall_std": 0.1159,
+    "precision": 0.6381,
+    "precision_std": 0.1077,
+    "accuracy": 0.7424,
+    "accuracy_std": 0.0492,
+    "balanced_accuracy": 0.68,
+    "balanced_accuracy_std": 0.0554,
+    "roc_auc": 0.7712,
+    "roc_auc_std": 0.0584
+   }
+  ],
+  "holdout": {
+   "Regresión logística": {
+    "f1": 0.5128,
+    "recall": 0.5263,
+    "precision": 0.5,
+    "accuracy": 0.6833,
+    "balanced_accuracy": 0.6412,
+    "roc_auc": 0.733,
+    "brier": 0.2036
+   },
+   "SVM (RBF)": {
+    "f1": 0.4571,
+    "recall": 0.4211,
+    "precision": 0.5,
+    "accuracy": 0.6833,
+    "balanced_accuracy": 0.613,
+    "roc_auc": 0.7818,
+    "brier": 0.1852
+   },
+   "Random Forest": {
+    "f1": 0.619,
+    "recall": 0.6842,
+    "precision": 0.5652,
+    "accuracy": 0.7333,
+    "balanced_accuracy": 0.7202,
+    "roc_auc": 0.7908,
+    "brier": 0.1782
+   },
+   "Gradient Boosting": {
+    "f1": 0.5714,
+    "recall": 0.5263,
+    "precision": 0.625,
+    "accuracy": 0.75,
+    "balanced_accuracy": 0.69,
+    "roc_auc": 0.7702,
+    "brier": 0.1954
+   }
+  },
+  "fuga_time": {
+   "f1_con_time": 0.7631,
+   "auc_con_time": 0.9197
+  },
+  "robustez_faltantes": {
+   "0%": {
+    "f1": 0.6528,
+    "roc_auc": 0.7837
+   },
+   "10%": {
+    "f1": 0.6148,
+    "roc_auc": 0.7703
+   },
+   "20%": {
+    "f1": 0.6305,
+    "roc_auc": 0.7664
+   }
+  }
+ },
+ "modulo3": {
+  "mejor": {
+   "variables": [
+    "age",
+    "ejection_fraction",
+    "serum_creatinine"
+   ],
+   "hiperparametros": {
+    "n_estimators": 100,
+    "max_depth": 6,
+    "min_samples_leaf": 2,
+    "max_features": 0.5
+   },
+   "umbral": 0.45
+  },
+  "detalle_mejor": {
+   "aptitud": 0.6713,
+   "f1": 0.6803,
+   "f1_std": 0.0018,
+   "n_variables": 3
+  },
+  "defecto": {
+   "aptitud": 0.5972,
+   "f1": 0.6302,
+   "f1_std": 0.0045,
+   "n_variables": 11
+  },
+  "aleatoria": {
+   "variables": [
+    "age",
+    "ejection_fraction",
+    "serum_creatinine",
+    "anaemia",
+    "diabetes",
+    "high_blood_pressure"
+   ],
+   "hiperparametros": {
+    "n_estimators": 100,
+    "max_depth": 8,
+    "min_samples_leaf": 2,
+    "max_features": "log2"
+   },
+   "umbral": 0.45,
+   "aptitud": 0.641,
+   "f1": 0.659,
+   "f1_std": 0.0038,
+   "n_variables": 6
+  },
+  "evaluaciones": 234,
+  "historia_final": {
+   "generacion": 15,
+   "mejor": 0.6713,
+   "media": 0.6245,
+   "peor": 0.5209,
+   "f1_mejor": 0.6803,
+   "n_variables_mejor": 3,
+   "evaluaciones": 234,
+   "segundos": 220.1
+  },
+  "holdout": {
+   "RF por defecto (11 variables, umbral 0,5)": {
+    "f1": 0.619,
+    "recall": 0.6842,
+    "precision": 0.5652,
+    "accuracy": 0.7333,
+    "balanced_accuracy": 0.7202,
+    "roc_auc": 0.7908,
+    "brier": 0.1782,
+    "n_variables": 11,
+    "umbral": 0.5
+   },
+   "RF optimizado por el AG": {
+    "f1": 0.6364,
+    "recall": 0.7368,
+    "precision": 0.56,
+    "accuracy": 0.7333,
+    "balanced_accuracy": 0.7343,
+    "roc_auc": 0.8087,
+    "brier": 0.179,
+    "n_variables": 3,
+    "umbral": 0.45
+   },
+   "RF de la búsqueda aleatoria": {
+    "f1": 0.5366,
+    "recall": 0.5789,
+    "precision": 0.5,
+    "accuracy": 0.6833,
+    "balanced_accuracy": 0.6553,
+    "roc_auc": 0.7715,
+    "brier": 0.1869,
+    "n_variables": 6,
+    "umbral": 0.45
+   }
+  },
+  "frecuencia_top20": {
+   "age": 0.95,
+   "creatinine_phosphokinase": 0.0,
+   "ejection_fraction": 1.0,
+   "platelets": 0.0,
+   "serum_creatinine": 1.0,
+   "serum_sodium": 0.0,
+   "anaemia": 0.0,
+   "diabetes": 0.15,
+   "high_blood_pressure": 0.1,
+   "sex": 0.1,
+   "smoking": 0.1
+  },
+  "cromosoma": [
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   1,
+   2,
+   3
+  ]
+ },
+ "integracion": {
+  "evaluacion": {
+   "entrenamiento_oof": {
+    "n": 239,
+    "pacientes_por_categoria": [
+     124,
+     41,
+     34,
+     40
+    ],
+    "eventos_por_categoria": [
+     12,
+     16,
+     20,
+     29
+    ],
+    "tasa_evento_por_categoria": [
+     0.0968,
+     0.3902,
+     0.5882,
+     0.725
+    ],
+    "auc_riesgo_ml": 0.8085,
+    "auc_prioridad_difusa": 0.7916,
+    "auc_categoria_final": 0.8083,
+    "ml_umbral": {
+     "sensibilidad": 0.7403,
+     "especificidad": 0.7901,
+     "vpp": 0.6264,
+     "f1": 0.6786,
+     "carga": 0.3808,
+     "eventos_perdidos": 20
+    },
+    "sistema_prioritaria_o_mas": {
+     "sensibilidad": 0.6364,
+     "especificidad": 0.8457,
+     "vpp": 0.6622,
+     "f1": 0.649,
+     "carga": 0.3096,
+     "eventos_perdidos": 28
+    },
+    "sistema_control_o_mas": {
+     "sensibilidad": 0.8442,
+     "especificidad": 0.6914,
+     "vpp": 0.5652,
+     "f1": 0.6771,
+     "carga": 0.4812,
+     "eventos_perdidos": 12
+    },
+    "ml_misma_carga_que_control": {
+     "sensibilidad": 0.8182,
+     "especificidad": 0.679,
+     "vpp": 0.5478,
+     "f1": 0.6562,
+     "carga": 0.4812,
+     "eventos_perdidos": 14
+    },
+    "ajustados_por_reglas": 7,
+    "eventos_en_ajustados": 4,
+    "vpn_rutina": 0.9032,
+    "cambios_difuso_vs_final": 7
+   },
+   "prueba": {
+    "n": 60,
+    "pacientes_por_categoria": [
+     31,
+     13,
+     9,
+     7
+    ],
+    "eventos_por_categoria": [
+     4,
+     6,
+     6,
+     3
+    ],
+    "tasa_evento_por_categoria": [
+     0.129,
+     0.4615,
+     0.6667,
+     0.4286
+    ],
+    "auc_riesgo_ml": 0.8087,
+    "auc_prioridad_difusa": 0.7908,
+    "auc_categoria_final": 0.7279,
+    "ml_umbral": {
+     "sensibilidad": 0.7368,
+     "especificidad": 0.7317,
+     "vpp": 0.56,
+     "f1": 0.6364,
+     "carga": 0.4167,
+     "eventos_perdidos": 5
+    },
+    "sistema_prioritaria_o_mas": {
+     "sensibilidad": 0.4737,
+     "especificidad": 0.8293,
+     "vpp": 0.5625,
+     "f1": 0.5143,
+     "carga": 0.2667,
+     "eventos_perdidos": 10
+    },
+    "sistema_control_o_mas": {
+     "sensibilidad": 0.7895,
+     "especificidad": 0.6585,
+     "vpp": 0.5172,
+     "f1": 0.625,
+     "carga": 0.4833,
+     "eventos_perdidos": 4
+    },
+    "ml_misma_carga_que_control": {
+     "sensibilidad": 0.7895,
+     "especificidad": 0.6585,
+     "vpp": 0.5172,
+     "f1": 0.625,
+     "carga": 0.4833,
+     "eventos_perdidos": 4
+    },
+    "ajustados_por_reglas": 0,
+    "eventos_en_ajustados": 0,
+    "vpn_rutina": 0.871,
+    "cambios_difuso_vs_final": 0
+   }
+  },
+  "casos": {
+   "critico": {
+    "paciente": {
+     "age": 70.0,
+     "creatinine_phosphokinase": 161.0,
+     "ejection_fraction": 25.0,
+     "platelets": 244000.0,
+     "serum_creatinine": 1.2,
+     "serum_sodium": 142.0,
+     "anaemia": 0.0,
+     "diabetes": 0.0,
+     "high_blood_pressure": 0.0,
+     "sex": 0.0,
+     "smoking": 0.0
+    },
+    "fallece": 1,
+    "informe": "Probabilidad estimada de evento (ML): 74%\nPrioridad difusa: 85.2/100 → Crítica\nReglas difusas más activas:\n   D1 (0.68): Riesgo ML alto y disfunción grave (cardíaca o renal) → crítica\n   D5 (0.06): Riesgo ML medio con FE muy reducida → prioritaria\nCATEGORÍA FINAL: CRÍTICA\nAcción sugerida: Valoración inmediata y considerar ingreso o unidad de IC."
+   },
+   "discrepancia_ml_difuso": {
+    "paciente": {
+     "age": 60.0,
+     "creatinine_phosphokinase": 257.0,
+     "ejection_fraction": 30.0,
+     "platelets": 150000.0,
+     "serum_creatinine": 1.0,
+     "serum_sodium": 137.0,
+     "anaemia": 1.0,
+     "diabetes": 1.0,
+     "high_blood_pressure": 0.0,
+     "sex": 1.0,
+     "smoking": 1.0
+    },
+    "fallece": 0,
+    "informe": "Probabilidad estimada de evento (ML): 38%\nPrioridad difusa: 47.5/100 → Control cercano\nReglas difusas más activas:\n   D7 (0.42): Riesgo ML medio con FE reducida → control cercano\n   D5 (0.29): Riesgo ML medio con FE muy reducida → prioritaria\n   D11 (0.08): Riesgo ML bajo con un marcador grave → control cercano\nCATEGORÍA FINAL: CONTROL CERCANO\nAcción sugerida: Reevaluación en 4–6 semanas y ajuste del tratamiento."
+   },
+   "fe_ausente": {
+    "paciente": {
+     "age": 60.0,
+     "creatinine_phosphokinase": 257.0,
+     "ejection_fraction": NaN,
+     "platelets": 150000.0,
+     "serum_creatinine": 1.0,
+     "serum_sodium": 137.0,
+     "anaemia": 1.0,
+     "diabetes": 1.0,
+     "high_blood_pressure": 0.0,
+     "sex": 1.0,
+     "smoking": 1.0
+    },
+    "informe": "Probabilidad estimada de evento (ML): 25%\nPrioridad difusa: 14.9/100 → Rutina\nReglas difusas más activas:\n   D12 (0.73): Riesgo ML bajo sin marcadores graves → rutina\n   D7 (0.02): Riesgo ML medio con FE reducida → control cercano\nAjustes de la capa experta: E9: datos clave ausentes\nCATEGORÍA FINAL: CONTROL CERCANO\nAcción sugerida: Reevaluación en 4–6 semanas y ajuste del tratamiento."
+   }
+  },
+  "variables": [
+   "age",
+   "ejection_fraction",
+   "serum_creatinine"
+  ],
+  "hiper": {
+   "n_estimators": 100,
+   "max_depth": 6,
+   "min_samples_leaf": 2,
+   "max_features": 0.5
+  },
+  "umbral": 0.45
+ }
+}

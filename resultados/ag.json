@@ -1,0 +1,1653 @@
+{
+ "config": {
+  "poblacion": 20,
+  "generaciones": 15,
+  "prob_cruce": 0.85,
+  "prob_mut_bit": 0.0909,
+  "prob_mut_gen": 0.15,
+  "torneo": 3,
+  "elite": 2,
+  "penalizacion": 0.003,
+  "repeticiones_cv": 2,
+  "semilla": 42
+ },
+ "mejor": [
+  1,
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  3,
+  1,
+  2,
+  3
+ ],
+ "detalle_mejor": {
+  "aptitud": 0.6713,
+  "f1": 0.6803,
+  "f1_std": 0.0018,
+  "n_variables": 3
+ },
+ "historia": [
+  {
+   "generacion": 0,
+   "mejor": 0.6286,
+   "media": 0.5367,
+   "peor": 0.4219,
+   "f1_mejor": 0.6466,
+   "n_variables_mejor": 6,
+   "evaluaciones": 20,
+   "segundos": 21.8
+  },
+  {
+   "generacion": 1,
+   "mejor": 0.6426,
+   "media": 0.6083,
+   "peor": 0.5516,
+   "f1_mejor": 0.6576,
+   "n_variables_mejor": 5,
+   "evaluaciones": 36,
+   "segundos": 40.8
+  },
+  {
+   "generacion": 2,
+   "mejor": 0.6426,
+   "media": 0.5997,
+   "peor": 0.4274,
+   "f1_mejor": 0.6576,
+   "n_variables_mejor": 5,
+   "evaluaciones": 51,
+   "segundos": 59.5
+  },
+  {
+   "generacion": 3,
+   "mejor": 0.6426,
+   "media": 0.6043,
+   "peor": 0.4972,
+   "f1_mejor": 0.6576,
+   "n_variables_mejor": 5,
+   "evaluaciones": 67,
+   "segundos": 76.4
+  },
+  {
+   "generacion": 4,
+   "mejor": 0.651,
+   "media": 0.62,
+   "peor": 0.5474,
+   "f1_mejor": 0.663,
+   "n_variables_mejor": 4,
+   "evaluaciones": 79,
+   "segundos": 90.4
+  },
+  {
+   "generacion": 5,
+   "mejor": 0.6654,
+   "media": 0.6126,
+   "peor": 0.4894,
+   "f1_mejor": 0.6744,
+   "n_variables_mejor": 3,
+   "evaluaciones": 96,
+   "segundos": 108.0
+  },
+  {
+   "generacion": 6,
+   "mejor": 0.6654,
+   "media": 0.6054,
+   "peor": 0.4917,
+   "f1_mejor": 0.6744,
+   "n_variables_mejor": 3,
+   "evaluaciones": 114,
+   "segundos": 125.8
+  },
+  {
+   "generacion": 7,
+   "mejor": 0.6654,
+   "media": 0.6178,
+   "peor": 0.5149,
+   "f1_mejor": 0.6744,
+   "n_variables_mejor": 3,
+   "evaluaciones": 129,
+   "segundos": 141.1
+  },
+  {
+   "generacion": 8,
+   "mejor": 0.6654,
+   "media": 0.605,
+   "peor": 0.4893,
+   "f1_mejor": 0.6744,
+   "n_variables_mejor": 3,
+   "evaluaciones": 145,
+   "segundos": 157.6
+  },
+  {
+   "generacion": 9,
+   "mejor": 0.6654,
+   "media": 0.6233,
+   "peor": 0.4716,
+   "f1_mejor": 0.6744,
+   "n_variables_mejor": 3,
+   "evaluaciones": 158,
+   "segundos": 166.2
+  },
+  {
+   "generacion": 10,
+   "mejor": 0.6654,
+   "media": 0.6302,
+   "peor": 0.5267,
+   "f1_mejor": 0.6744,
+   "n_variables_mejor": 3,
+   "evaluaciones": 173,
+   "segundos": 175.6
+  },
+  {
+   "generacion": 11,
+   "mejor": 0.6654,
+   "media": 0.6382,
+   "peor": 0.5674,
+   "f1_mejor": 0.6744,
+   "n_variables_mejor": 3,
+   "evaluaciones": 185,
+   "segundos": 184.8
+  },
+  {
+   "generacion": 12,
+   "mejor": 0.6654,
+   "media": 0.6188,
+   "peor": 0.5173,
+   "f1_mejor": 0.6744,
+   "n_variables_mejor": 3,
+   "evaluaciones": 198,
+   "segundos": 194.0
+  },
+  {
+   "generacion": 13,
+   "mejor": 0.6654,
+   "media": 0.6351,
+   "peor": 0.5695,
+   "f1_mejor": 0.6744,
+   "n_variables_mejor": 3,
+   "evaluaciones": 207,
+   "segundos": 202.8
+  },
+  {
+   "generacion": 14,
+   "mejor": 0.6654,
+   "media": 0.6267,
+   "peor": 0.4953,
+   "f1_mejor": 0.6744,
+   "n_variables_mejor": 3,
+   "evaluaciones": 219,
+   "segundos": 210.4
+  },
+  {
+   "generacion": 15,
+   "mejor": 0.6713,
+   "media": 0.6245,
+   "peor": 0.5209,
+   "f1_mejor": 0.6803,
+   "n_variables_mejor": 3,
+   "evaluaciones": 234,
+   "segundos": 220.1
+  }
+ ],
+ "evaluaciones": 234,
+ "top20": [
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    2,
+    3
+   ],
+   "aptitud": 0.6713,
+   "f1": 0.6803,
+   "f1_std": 0.0018,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1
+   ],
+   "aptitud": 0.6664,
+   "f1": 0.6754,
+   "f1_std": 0.0088,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    1,
+    3
+   ],
+   "aptitud": 0.6654,
+   "f1": 0.6744,
+   "f1_std": 0.0001,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    3
+   ],
+   "aptitud": 0.6654,
+   "f1": 0.6744,
+   "f1_std": 0.0001,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    1,
+    2,
+    3
+   ],
+   "aptitud": 0.6653,
+   "f1": 0.6743,
+   "f1_std": 0.0038,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    2,
+    3
+   ],
+   "aptitud": 0.6653,
+   "f1": 0.6743,
+   "f1_std": 0.0115,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    1,
+    3
+   ],
+   "aptitud": 0.6614,
+   "f1": 0.6704,
+   "f1_std": 0.0153,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    1,
+    1,
+    3
+   ],
+   "aptitud": 0.6614,
+   "f1": 0.6704,
+   "f1_std": 0.0114,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    1,
+    3
+   ],
+   "aptitud": 0.6595,
+   "f1": 0.6685,
+   "f1_std": 0.0057,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    5,
+    1,
+    1,
+    3
+   ],
+   "aptitud": 0.6584,
+   "f1": 0.6704,
+   "f1_std": 0.0037,
+   "n_variables": 4
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    3,
+    1,
+    3
+   ],
+   "aptitud": 0.6583,
+   "f1": 0.6703,
+   "f1_std": 0.0113,
+   "n_variables": 4
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    1,
+    1,
+    1
+   ],
+   "aptitud": 0.6582,
+   "f1": 0.6702,
+   "f1_std": 0.0107,
+   "n_variables": 4
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    1,
+    3
+   ],
+   "aptitud": 0.6565,
+   "f1": 0.6685,
+   "f1_std": 0.0136,
+   "n_variables": 4
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    2,
+    3
+   ],
+   "aptitud": 0.6558,
+   "f1": 0.6648,
+   "f1_std": 0.0019,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    2,
+    3,
+    1,
+    3,
+    1
+   ],
+   "aptitud": 0.6548,
+   "f1": 0.6698,
+   "f1_std": 0.0141,
+   "n_variables": 5
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    3,
+    1,
+    2,
+    1
+   ],
+   "aptitud": 0.6545,
+   "f1": 0.6665,
+   "f1_std": 0.0072,
+   "n_variables": 4
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    1,
+    1,
+    3
+   ],
+   "aptitud": 0.6545,
+   "f1": 0.6665,
+   "f1_std": 0.0115,
+   "n_variables": 4
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "aptitud": 0.6538,
+   "f1": 0.6628,
+   "f1_std": 0.0039,
+   "n_variables": 3
+  },
+  {
+   "cromosoma": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    5,
+    0,
+    3
+   ],
+   "aptitud": 0.6528,
+   "f1": 0.6588,
+   "f1_std": 0.0156,
+   "n_variables": 2
+  },
+  {
+   "cromosoma": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    3,
+    1,
+    1,
+    1
+   ],
+   "aptitud": 0.6528,
+   "f1": 0.6648,
+   "f1_std": 0.0053,
+   "n_variables": 4
+  }
+ ],
+ "aleatoria": {
+  "mejor": [
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   4,
+   1,
+   1,
+   3
+  ],
+  "detalle": {
+   "aptitud": 0.641,
+   "f1": 0.659,
+   "f1_std": 0.0038,
+   "n_variables": 6
+  },
+  "curva": [
+   {
+    "evaluaciones": 1,
+    "mejor": 0.5972
+   },
+   {
+    "evaluaciones": 2,
+    "mejor": 0.5972
+   },
+   {
+    "evaluaciones": 3,
+    "mejor": 0.5972
+   },
+   {
+    "evaluaciones": 4,
+    "mejor": 0.5972
+   },
+   {
+    "evaluaciones": 5,
+    "mejor": 0.6144
+   },
+   {
+    "evaluaciones": 6,
+    "mejor": 0.6144
+   },
+   {
+    "evaluaciones": 7,
+    "mejor": 0.6144
+   },
+   {
+    "evaluaciones": 8,
+    "mejor": 0.6144
+   },
+   {
+    "evaluaciones": 9,
+    "mejor": 0.6144
+   },
+   {
+    "evaluaciones": 10,
+    "mejor": 0.6144
+   },
+   {
+    "evaluaciones": 11,
+    "mejor": 0.6144
+   },
+   {
+    "evaluaciones": 12,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 13,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 14,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 15,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 16,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 17,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 18,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 19,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 20,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 21,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 22,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 23,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 24,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 25,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 26,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 27,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 28,
+    "mejor": 0.6213
+   },
+   {
+    "evaluaciones": 29,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 30,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 31,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 32,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 33,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 34,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 35,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 36,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 37,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 38,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 39,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 40,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 41,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 42,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 43,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 44,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 45,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 46,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 47,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 48,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 49,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 50,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 51,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 52,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 53,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 54,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 55,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 56,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 57,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 58,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 59,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 60,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 61,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 62,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 63,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 64,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 65,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 66,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 67,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 68,
+    "mejor": 0.6222
+   },
+   {
+    "evaluaciones": 69,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 70,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 71,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 72,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 73,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 74,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 75,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 76,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 77,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 78,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 79,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 80,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 81,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 82,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 83,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 84,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 85,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 86,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 87,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 88,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 89,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 90,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 91,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 92,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 93,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 94,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 95,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 96,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 97,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 98,
+    "mejor": 0.6253
+   },
+   {
+    "evaluaciones": 99,
+    "mejor": 0.626
+   },
+   {
+    "evaluaciones": 100,
+    "mejor": 0.626
+   },
+   {
+    "evaluaciones": 101,
+    "mejor": 0.626
+   },
+   {
+    "evaluaciones": 102,
+    "mejor": 0.626
+   },
+   {
+    "evaluaciones": 103,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 104,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 105,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 106,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 107,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 108,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 109,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 110,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 111,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 112,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 113,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 114,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 115,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 116,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 117,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 118,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 119,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 120,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 121,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 122,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 123,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 124,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 125,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 126,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 127,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 128,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 129,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 130,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 131,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 132,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 133,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 134,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 135,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 136,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 137,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 138,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 139,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 140,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 141,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 142,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 143,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 144,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 145,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 146,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 147,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 148,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 149,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 150,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 151,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 152,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 153,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 154,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 155,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 156,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 157,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 158,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 159,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 160,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 161,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 162,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 163,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 164,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 165,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 166,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 167,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 168,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 169,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 170,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 171,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 172,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 173,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 174,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 175,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 176,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 177,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 178,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 179,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 180,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 181,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 182,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 183,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 184,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 185,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 186,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 187,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 188,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 189,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 190,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 191,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 192,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 193,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 194,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 195,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 196,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 197,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 198,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 199,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 200,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 201,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 202,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 203,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 204,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 205,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 206,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 207,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 208,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 209,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 210,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 211,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 212,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 213,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 214,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 215,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 216,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 217,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 218,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 219,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 220,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 221,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 222,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 223,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 224,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 225,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 226,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 227,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 228,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 229,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 230,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 231,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 232,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 233,
+    "mejor": 0.641
+   },
+   {
+    "evaluaciones": 234,
+    "mejor": 0.641
+   }
+  ]
+ },
+ "defecto": {
+  "aptitud": 0.5972,
+  "f1": 0.6302,
+  "f1_std": 0.0045,
+  "n_variables": 11
+ }
+}
