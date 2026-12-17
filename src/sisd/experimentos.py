@@ -52,7 +52,7 @@ def redondear(o, d=4):
     if isinstance(o, (list, tuple)):
         return [redondear(v, d) for v in o]
     if isinstance(o, (float, np.floating)):
-        return round(float(o), d)
+        return None if np.isnan(o) else round(float(o), d)   # NaN no es JSON válido
     if isinstance(o, np.integer):
         return int(o)
     if isinstance(o, np.bool_):

@@ -13,7 +13,7 @@ decisión.
 """
 from dataclasses import dataclass, field
 
-import numpy as np
+import pandas as pd
 
 from .difuso import NOMBRES_CATEGORIAS
 
@@ -50,7 +50,8 @@ def _elevar(h, minima, motivo):
 
 
 def _faltante(v):
-    return v is None or (isinstance(v, float) and np.isnan(v))
+    """True si el valor está ausente (None, NaN de NumPy o ``pd.NA``)."""
+    return v is None or bool(pd.isna(v))
 
 
 REGLAS = [

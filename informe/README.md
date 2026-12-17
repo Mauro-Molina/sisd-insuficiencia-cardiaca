@@ -1,4 +1,14 @@
 # Informe técnico
 
-Fuente LaTeX del artículo. Para compilar: copiar `../resultados/figuras` a `informe/figuras` y ejecutar `latexmk -pdf informe.tex`.
-Antes de entregar, sustituir `USUARIO` en el comando `\repo` por el enlace real del repositorio.
+`TC_GrupoFTE_Molina_InsuficienciaCardiaca.pdf` es el informe entregado; `informe.tex` es su fuente.
+
+Para regenerarlo (desde la raíz del repositorio):
+
+```bash
+PYTHONPATH=src python -m sisd.experimentos     # resultados/resultados.json y resultados/figuras/
+python informe/figuras_informe.py              # gráficas adicionales en informe/fig/
+cd informe && xelatex informe.tex && xelatex informe.tex
+mv informe.pdf TC_GrupoFTE_Molina_InsuficienciaCardiaca.pdf
+```
+
+Requiere XeLaTeX con `polyglossia` (español) y la fuente Latin Modern.

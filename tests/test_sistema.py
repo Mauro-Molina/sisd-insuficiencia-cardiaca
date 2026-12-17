@@ -71,6 +71,18 @@ def test_difuso_casos_extremos():
     assert categoria(sd.evaluar(0.95, 15, 3.5)[0]) == 3          # crítica
 
 
+def test_difuso_cobertura_completa():
+    """Las 13 reglas cubren todo el espacio de entrada: en cualquier punto
+    de la rejilla se activa al menos una regla con un grado apreciable."""
+    sd = SistemaDifuso()
+    for r in np.linspace(0, 1, 21):
+        for fe in np.linspace(10, 80, 15):
+            for cr in np.linspace(0.5, 5, 10):
+                prioridad, activas = sd.evaluar(r, fe, cr)
+                assert 0 <= prioridad <= 100
+                assert activas and activas[0][1] >= 0.2
+
+
 def test_reglas_elevan_y_explican():
     paciente = {"age": 80, "anaemia": 1, "ejection_fraction": 18, "serum_creatinine": 1.0,
                 "serum_sodium": 135}

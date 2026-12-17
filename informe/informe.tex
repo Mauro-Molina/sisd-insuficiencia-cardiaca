@@ -1,448 +1,296 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}\DeclareUnicodeCharacter{2212}{\ensuremath{-}}\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
-\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
-\usepackage{lmodern}
-\usepackage[margin=2.1cm,top=1.9cm,bottom=2.1cm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xcolor,enumitem,titlesec,array,graphicx,float,multirow,tabularx,colortbl}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\setmainfont{Latin Modern Roman}
+\usepackage[margin=2.2cm,top=2cm,bottom=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,xcolor,amsmath}
+\usepackage[font=small,labelfont={bf,color=accent}]{caption}
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds,babel}
-\usepackage[font=small,labelfont={bf,color=acento}]{caption}
-\usepackage{url}
-\usepackage[hidelinks,breaklinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage{abstract}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage{newunicodechar}
+\usepackage{placeins}
+\gappto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\newunicodechar{∧}{\ensuremath{\land}}
+\newunicodechar{∨}{\ensuremath{\lor}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\definecolor{accent}{HTML}{B3263A}
+\definecolor{navy}{HTML}{1B2233}
+\definecolor{teal}{HTML}{1F6F8B}
+\titleformat{\section}{\large\bfseries\color{navy}}{\color{accent}\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\color{accent}\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.1ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{0.9ex}{0.4ex}
+\setlist{nosep,leftmargin=1.4em}
+\pagestyle{plain}
+\setlength{\parskip}{0.35ex}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\textfloatsep}{8pt plus 2pt}
+\setlength{\floatsep}{6pt plus 2pt}
+\setlength{\intextsep}{6pt plus 2pt}
+\captionsetup{skip=3pt}
+\renewcommand{\arraystretch}{1.1}
 
-\definecolor{acento}{HTML}{1F4E9A}
-\definecolor{suave}{HTML}{EEF3FA}
-\definecolor{m1}{HTML}{DCE6F5}\definecolor{m2}{HTML}{FBE5D6}\definecolor{m3}{HTML}{E2F0D9}
-\titleformat{\section}{\large\bfseries\color{acento}}{\thesection.}{0.5em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
-\titlespacing*{\section}{0pt}{9pt}{3pt}
-\titlespacing*{\subsection}{0pt}{6pt}{2pt}
-\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
-\setlist{itemsep=1pt,topsep=2pt,leftmargin=*}
-\sloppy
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{acento} TC · Inteligencia Artificial y Aprendizaje Automático · UCI}
-\fancyhead[R]{\small\color{acento} Molina Mazón, Gómez Mollineda, Laborit García y Serpa Prieto}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-
-% ===================== ENLACE AL REPOSITORIO (sustituir por el real) =========
-\newcommand{\repo}{https://github.com/USUARIO/sisd-insuficiencia-cardiaca}
-% ============================================================================
-\newcommand{\h}[1]{\texttt{\small #1}}
-
+% Compilar con XeLaTeX desde esta carpeta (ver README.md).
 \begin{document}
-\thispagestyle{empty}
+
 \begin{center}
-{\small\textsc{Universidad de las Ciencias Informáticas · Facultad de Ciencias Informáticas · Departamento de Inteligencia Computacional}}\\[8pt]
-{\color{acento}\rule{\textwidth}{0.8pt}}\\[6pt]
-{\LARGE\bfseries Sistema inteligente de soporte a la decisión\\[2pt] para priorizar el seguimiento de pacientes\\[2pt] con insuficiencia cardíaca}\\[5pt]
-{\large Integración de aprendizaje automático, lógica difusa, reglas expertas y algoritmos genéticos}\\[6pt]
-{\color{acento}\rule{\textwidth}{0.8pt}}\\[8pt]
-{\large\bfseries Mauro Molina Mazón\textsuperscript{*} \quad·\quad Lais Gómez Mollineda}\\[2pt]
-{\large\bfseries Liz Judith Laborit García \quad·\quad Omar Serpa Prieto}\\[3pt]
-Estudiantes de 4.\textsuperscript{o} año de Ingeniería en Ciencias Informáticas · \textbf{Grupo FTE}\\[1pt]
-{\small \textsuperscript{*}Líder del equipo}\\[6pt]
-\begin{tabular}{@{}r@{\;}l@{}}
-\textbf{Asignatura:} & Inteligencia Artificial y Aprendizaje Automático — Trabajo de Curso\\
-\textbf{Profesor:} & M.Sc. Angel Alberto Vazquez Sánchez\\
-\textbf{Curso:} & 2026--2027 \quad·\quad La Habana, Cuba\\
-\end{tabular}\\[8pt]
-\colorbox{suave}{\parbox{0.96\textwidth}{\centering\small\textbf{Repositorio del código fuente:} \url{\repo}\\
-Incluye \h{README.md}, \h{requirements.txt}, datos, pruebas unitarias y un notebook de demostración ejecutado.}}
+{\scshape\small Universidad de las Ciencias Informáticas · Facultad de Ciencias Informáticas\\ Departamento de Inteligencia Computacional}\\[1.2ex]
+{\LARGE\bfseries\color{navy} Sistema inteligente de soporte a la decisión para priorizar el seguimiento de pacientes con insuficiencia cardíaca\par}
+\vspace{0.8ex}
+{\small Integración de aprendizaje automático, lógica difusa, reglas expertas y algoritmos genéticos}\\[1.5ex]
+{\large\bfseries Mauro Molina Mazón}\\[0.4ex]
+{\small Estudiante de 5.º año de Ingeniería en Ciencias Informáticas · \textbf{Grupo FTE}}\\[0.6ex]
+{\small \textbf{Asignatura:} Inteligencia Artificial y Aprendizaje Automático — Trabajo de Curso\\
+\textbf{Curso:} 2026–2027 · La Habana, Cuba}\\[1ex]
+\fcolorbox{gray!50}{gray!6}{\parbox{0.86\textwidth}{\centering\small
+\textbf{Repositorio del código fuente:} \url{https://github.com/Mauro-Molina/sisd-insuficiencia-cardiaca}\\
+Incluye \texttt{README.md}, \texttt{requirements.txt}, datos, pruebas unitarias y un notebook de demostración ejecutado.}}
 \end{center}
 
-\vspace{-4pt}
-\begin{abstract}
-\noindent La insuficiencia cardíaca (IC) tiene una mortalidad elevada, y las consultas de seguimiento deben decidir a qué pacientes ver primero. Presentamos un sistema inteligente de soporte a la decisión que estima el riesgo de fallecimiento de cada paciente y lo traduce en una \emph{prioridad de seguimiento explicada}. El sistema integra tres módulos. (1) Un \textbf{núcleo predictivo}: un pipeline de \textit{scikit-learn} que trata valores faltantes y atípicos, codifica y escala las variables, y compara cuatro clasificadores con validación cruzada estratificada repetida 5×5. (2) Un \textbf{algoritmo genético} implementado desde cero que selecciona a la vez las variables, los hiperparámetros del Random Forest y el umbral de decisión, maximizando el F1. (3) Un \textbf{módulo explicativo}: un sistema de inferencia difusa Mamdani que interpreta el riesgo del modelo junto con la fracción de eyección y la creatinina, y una capa de reglas de producción que valida la recomendación con señales de alarma clínicas. Sobre el dataset público \textit{Heart Failure Clinical Records} (299 pacientes), el algoritmo genético redujo el modelo a tres variables (edad, fracción de eyección y creatinina). Con ese modelo, el F1 en la prueba pasó de 0,619 a 0,636, el recall de 0,684 a 0,737 y el ROC-AUC de 0,791 a 0,809. Las cuatro categorías del sistema producen un gradiente de mortalidad monótono (9,7\,\% → 39,0\,\% → 58,8\,\% → 72,5\,\%), y cada decisión va acompañada de las reglas que la justifican. Discutimos de forma crítica la fuga de información, el tamaño muestral y la validez clínica.
+\vspace{-0.5ex}
+\begin{center}\parbox{0.9\textwidth}{\small
+\textbf{Resumen.} Presentamos un sistema de soporte a la decisión que estima el riesgo de fallecimiento de pacientes con insuficiencia cardíaca (IC) y lo traduce en una prioridad de seguimiento explicada. Integra tres módulos: (1) un pipeline de \emph{scikit-learn} que compara cuatro clasificadores con validación cruzada 5×5; (2) un algoritmo genético (AG) propio que selecciona variables, hiperparámetros del Random Forest y umbral, maximizando el F1; y (3) un sistema difuso Mamdani más una capa de reglas de producción que convierten el riesgo en cuatro categorías de acción. Sobre el dataset \emph{Heart Failure Clinical Records} (299 pacientes), el AG redujo el modelo a tres variables (edad, fracción de eyección y creatinina) y mejoró la prueba (F1 0,619 → 0,636; AUC 0,791 → 0,809). Las categorías producen un gradiente de mortalidad monótono (9,7 \% → 72,5 \%).\\[0.3ex]
+\textbf{Palabras clave:} insuficiencia cardíaca, soporte a la decisión, Random Forest, lógica difusa, sistemas expertos, algoritmos genéticos.}\end{center}
 
-\medskip\noindent\textbf{Palabras clave:} insuficiencia cardíaca, soporte a la decisión, Random Forest, lógica difusa, sistemas expertos, algoritmos genéticos, selección de características, IA explicable.
-\end{abstract}
-
-% =====================================================================
 \section{Introducción}
-La insuficiencia cardíaca afecta a decenas de millones de personas en el mundo y es una de las principales causas de hospitalización en mayores de 65 años \cite{savarese}. En una consulta de seguimiento, el cardiólogo debe decidir con recursos limitados \emph{a quién} citar antes y con qué intensidad. Los modelos de aprendizaje automático (ML) pueden estimar el riesgo de un paciente a partir de sus datos clínicos. Sin embargo, una probabilidad aislada (por ejemplo, «0,62») no es una decisión: no dice qué hacer, no explica por qué y no incorpora el conocimiento clínico consolidado en las guías.
-
-Este trabajo propone un \textbf{Sistema Inteligente de Soporte a la Toma de Decisiones} (SSD) que responde a la pregunta operativa «¿con qué prioridad debo seguir a este paciente?». Integra las tres grandes áreas de la asignatura:
-\begin{itemize}
-\item \textbf{Aprendizaje automático}, que estima el riesgo a partir de los datos.
-\item \textbf{Representación del conocimiento con incertidumbre}: lógica difusa y reglas de producción, que interpretan ese riesgo con criterio clínico.
-\item \textbf{Búsqueda y optimización}: un algoritmo genético que configura el modelo.
-\end{itemize}
-Las contribuciones del trabajo son:
-\begin{itemize}
-\item un pipeline reproducible que evita la fuga de información y está evaluado con validación cruzada repetida;
-\item un algoritmo genético con codificación mixta (binaria y entera) que optimiza conjuntamente variables, hiperparámetros y umbral, y que se compara con una búsqueda aleatoria con el mismo presupuesto;
-\item un módulo explicativo de dos capas (difusa y simbólica) que convierte el riesgo en cuatro categorías accionables y justifica cada decisión;
-\item un análisis crítico de las limitaciones del sistema.
-\end{itemize}
+La IC es una de las principales causas de hospitalización en mayores de 65 años [4]. En la consulta de seguimiento, el cardiólogo debe decidir con recursos limitados a quién citar antes. Un modelo de aprendizaje automático (ML) puede estimar el riesgo, pero una probabilidad aislada («0,62») no dice qué hacer ni por qué. Este trabajo propone un Sistema Inteligente de Soporte a la Toma de Decisiones (SSD) que responde a «¿con qué prioridad debo seguir a este paciente?» integrando las tres áreas de la asignatura: aprendizaje automático (estima el riesgo), conocimiento con incertidumbre (lógica difusa y reglas que lo interpretan) y optimización (un AG que configura el modelo).
 
 \section{Estado del arte}
-\textbf{Predicción en IC.} Ahmad \textit{et al.} \cite{ahmad} recogieron los datos de 299 pacientes del Instituto de Cardiología de Faisalabad y los analizaron con modelos de supervivencia (Cox). Chicco y Jurman \cite{chicco} aplicaron varios clasificadores a esos datos. Random Forest obtuvo el mejor rendimiento, y un modelo con solo \emph{creatinina sérica} y \emph{fracción de eyección} conservó la mayor parte de la capacidad predictiva. Ese hallazgo sirve aquí de referencia para validar el algoritmo genético.
+Ahmad et al. [1] publicaron los datos de 299 pacientes de Faisalabad (Pakistán) y los analizaron con modelos de Cox. Chicco y Jurman [2] mostraron que un Random Forest con solo creatinina y fracción de eyección conserva casi toda la capacidad predictiva, resultado que usamos para validar el AG. Rudin [14] defiende modelos interpretables en decisiones de alto impacto. Los sistemas expertos médicos (MYCIN [8]) aportan reglas trazables y la lógica difusa [6, 7] representa términos clínicos graduales. Los AG [9, 10] son un método \emph{wrapper} clásico de selección de variables [11], con el riesgo conocido de sobreajustar la propia validación cruzada [12].
 
-\textbf{ML interpretable y alto riesgo.} Rudin \cite{rudin} argumenta que, en decisiones de alto impacto, conviene usar modelos interpretables o, al menos, explicaciones fieles al razonamiento del sistema, en lugar de explicaciones \textit{post hoc} de cajas negras.
+\section{Datos y planteamiento}
+Usamos el dataset \emph{Heart Failure Clinical Records} (UCI id 519, CC BY 4.0) [1, 2]: 299 pacientes, 11 predictores (6 continuos: edad, CPK, fracción de eyección [FE], plaquetas, creatinina y sodio; 5 binarios: anemia, diabetes, hipertensión, sexo y tabaquismo) y la variable objetivo \texttt{DEATH\_EVENT}, con 96 fallecimientos (32,1 \%, clase desbalanceada; Figura~\ref{fig:datos}).
 
-\textbf{Sistemas híbridos.} Los sistemas expertos médicos (MYCIN \cite{shortliffe}) mostraron el valor de las reglas explícitas y trazables. La lógica difusa \cite{zadeh,mamdani} permite representar términos clínicos graduales («FE reducida», «creatinina elevada») sin umbrales rígidos.
+\textbf{Exclusión de \texttt{time}.} Los días de seguimiento solo se conocen al final del estudio y están ligados al desenlace (quien fallece tiene seguimientos cortos). Incluirlos es una fuga de información [13] que infla el AUC hasta 0,92 (Sección~\ref{sec:m1}).
+\textbf{Calidad.} El criterio IQR detecta atípicos clínicamente posibles (p.~ej., creatinina de 9,4~mg/dL), así que se reduce su influencia en lugar de eliminar pacientes. El CSV no tiene faltantes, pero el pipeline imputa porque en la consulta sí los hay.
 
-\textbf{Optimización evolutiva.} Los algoritmos genéticos \cite{holland,goldberg} se usan desde hace décadas como método \textit{wrapper} para la selección de características \cite{yang}. Su riesgo conocido es sobreajustar la propia estimación de validación cruzada \cite{varma}.
-
-Nuestro sistema combina estas líneas: el ML aporta la estimación a partir de datos, el algoritmo genético la parsimonia y la lógica difusa y las reglas la interpretación clínica.
-
-\section{Datos y planteamiento del problema}
-Usamos el dataset \textit{Heart Failure Clinical Records} (UCI, id 519; licencia CC BY 4.0) \cite{ahmad,chicco}. Contiene 299 pacientes con IC (sistólica, clases III--IV de la NYHA) y 13 columnas. La variable objetivo, \h{DEATH\_EVENT}, indica si el paciente falleció durante el seguimiento: 96 casos (32,1\,\%), una clase \textbf{desbalanceada}. Hay 11 predictores:
-\begin{itemize}
-\item \textbf{6 continuos:} edad, CPK, fracción de eyección (FE), plaquetas, creatinina sérica y sodio sérico.
-\item \textbf{5 binarios:} anemia, diabetes, hipertensión, sexo y tabaquismo.
-\end{itemize}
-
-\textbf{Decisión crítica: exclusión de \h{time}.} La columna \h{time} (días de seguimiento) solo se conoce al final del estudio. Además, está ligada mecánicamente al desenlace, porque los pacientes que fallecen tienen seguimientos cortos. Incluirla sería una \emph{fuga de información} \cite{kaufman}. En la Sección~\ref{sec:m1} cuantificamos que inflaría el F1 de 0,65 a 0,76 y el AUC de 0,78 a 0,92, pero el modelo resultante sería inútil en la consulta.
-
-\textbf{Calidad de los datos.} El criterio IQR ($1{,}5\times$) detecta valores atípicos en CPK (29), creatinina (29), plaquetas (21), sodio (4) y FE (2). Son valores clínicamente posibles, por ejemplo creatinina de 9,4\,mg/dL en un fallo renal, así que \emph{no se eliminan pacientes}: se reduce su influencia. El CSV publicado no contiene valores faltantes, pero en la práctica clínica falta con frecuencia algún análisis. Por eso el pipeline imputa, y la Sección~\ref{sec:m1} evalúa su robustez simulando huecos.
-
-\begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{figuras/eda_variables.png}
-\vspace{-14pt}\caption{Distribución de las variables continuas por desenlace (CPK, plaquetas y creatinina en escala logarítmica). La FE es menor y la creatinina mayor entre los fallecidos.}\label{fig:eda}
+\begin{figure}[htb]\centering
+\includegraphics[width=0.85\textwidth]{fig/figA_datos.pdf}
+\includegraphics[width=\textwidth]{../resultados/figuras/eda_variables.png}
+\caption{Arriba: desbalance de clases y atípicos por variable. Abajo: variables continuas por desenlace (CPK, plaquetas y creatinina en escala log.); la FE es menor y la creatinina mayor entre los fallecidos.}\label{fig:datos}
 \end{figure}
 
-% =====================================================================
 \section{Arquitectura de la solución}
-La Figura~\ref{fig:arq} muestra el flujo. El \textbf{Módulo 3} no actúa en cada consulta: se ejecuta una sola vez, durante el desarrollo, para decidir \emph{cómo} se construye el modelo del Módulo 1. En la consulta, el riesgo estimado por el Módulo 1 es la entrada principal del Módulo 2A (difuso), cuya categoría valida y, si hace falta, corrige el Módulo 2B (reglas). Ningún módulo es una tarea aislada, porque cada uno consume la salida del anterior.
+La Figura~\ref{fig:arq} muestra el flujo. El Módulo~3 (AG) se ejecuta una vez, fuera de línea, y decide cómo se construye el modelo del Módulo~1. En la consulta, el riesgo del Módulo~1 es la entrada principal del sistema difuso (2A), cuya categoría valida y, si hace falta, corrige la capa de reglas (2B). Ningún módulo es una tarea aislada.
 
-\begin{figure}[H]\centering
-\begin{tikzpicture}[font=\small,
-  caja/.style={draw, rounded corners=3pt, align=center, minimum height=15mm, text width=3.5cm, inner sep=3pt},
-  flecha/.style={-{Stealth[length=2.4mm]}, thick, color=black!70}]
-\node[caja, fill=gray!10, text width=2.6cm] (dat) at (0,0) {\textbf{Datos clínicos}\\del paciente\\{\scriptsize 11 variables}};
-\node[caja, fill=m1] (m1) at (4.3,0) {\textbf{Módulo 1}\\Pipeline ML\\{\scriptsize imputación · log · winsorización · escalado · one-hot}\\{\scriptsize → Random Forest}};
-\node[caja, fill=m2] (m2a) at (9.0,0) {\textbf{Módulo 2A}\\Inferencia difusa Mamdani\\{\scriptsize riesgo + FE + creatinina → prioridad 0–100}};
-\node[caja, fill=m3] (m3) at (4.3,-3.5) {\textbf{Módulo 3}\\Algoritmo genético (fuera de línea)\\{\scriptsize variables + hiperparámetros + umbral; aptitud = F1 (CV)}};
-\node[caja, fill=m2] (m2b) at (9.0,-3.5) {\textbf{Módulo 2B}\\Reglas de producción\\{\scriptsize alarmas · datos faltantes · encadenamiento hacia adelante}};
-\node[caja, fill=white, draw=acento, very thick, text width=2.9cm] (sal) at (13.45,-3.5) {\textbf{Categoría final}\\{\scriptsize Rutina · Control cercano · Prioritaria · Crítica}\\{\scriptsize + acción + explicación}};
-\draw[flecha] (dat) -- (m1);
-\draw[flecha] (m1) -- node[above,font=\scriptsize]{$P(\text{evento})$} (m2a);
-\draw[flecha] (m2a) -- node[right,font=\scriptsize]{prioridad y categoría} (m2b);
-\draw[flecha] (m2b) -- (sal);
-\draw[flecha, dashed] (m3) -- node[left,font=\scriptsize,align=right]{configuración\\óptima (una vez)} (m1);
-\draw[flecha, densely dotted] (dat.south) -- ++(0,-4.75) -| node[pos=0.25,below,font=\scriptsize]{FE, creatinina, sodio, edad, anemia} (m2b.south);
-\end{tikzpicture}
-\caption{Arquitectura del SSD. Las líneas continuas son el flujo en la consulta; la discontinua, la optimización previa; la punteada, las variables clínicas que usa directamente el Módulo 2.}\label{fig:arq}
+\begin{figure}[htb]\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[node distance=0.6cm and 1.15cm, font=\scriptsize,
+ box/.style={draw=navy, rounded corners=2pt, fill=#1, align=center, text width=2.9cm, minimum height=1.35cm, inner sep=3pt},
+ box/.default=white, ar/.style={-{Stealth[length=4pt]}, thick, navy}]
+\node[box=gray!8] (in) {\textbf{Paciente}\\11 variables clínicas};
+\node[box=teal!12, right=of in] (m1) {\textbf{Módulo 1 · ML}\\pipeline (imputación, log, winsorización, escalado) → Random Forest};
+\node[box=orange!15, right=of m1] (m2a) {\textbf{Módulo 2A · Difuso}\\Mamdani: riesgo + FE + creatinina → prioridad 0–100};
+\node[box=accent!12, right=of m2a] (m2b) {\textbf{Módulo 2B · Reglas}\\alarmas · datos faltantes · encadenamiento hacia adelante};
+\node[box=navy!10, below=0.55cm of m2b] (out) {\textbf{Categoría final}\\Rutina · Control · Prioritaria · Crítica + acción + explicación};
+\node[box=green!12, below=0.55cm of m1] (m3) {\textbf{Módulo 3 · AG}\\(fuera de línea) variables + hiperparámetros + umbral; aptitud = F1};
+\draw[ar] (in) -- (m1);
+\draw[ar] (m1) -- node[above,font=\tiny]{P(evento)} (m2a);
+\draw[ar] (m2a) -- node[above,font=\tiny]{prioridad} (m2b);
+\draw[ar] (m2b) -- (out);
+\draw[ar, dashed] (m3) -- node[right,font=\tiny]{configuración óptima} (m1);
+\end{tikzpicture}}
+\caption{Arquitectura del SSD. Flechas continuas: flujo en la consulta; discontinua: optimización previa.}\label{fig:arq}
 \end{figure}
 
-% =====================================================================
 \section{Metodología}
-\subsection{Módulo 1: núcleo predictivo}\label{sec:met1}
-\textbf{Preprocesamiento.} Se implementa con \textit{scikit-learn} \cite{sklearn,geron} como un \h{ColumnTransformer} dentro del \h{Pipeline}. Así, cada transformación aprende sus parámetros \emph{solo} con los datos de entrenamiento de cada partición, sin fuga de información:
-\begin{enumerate}
-\item \textbf{Faltantes:} imputación por la mediana en las continuas y por la moda en las binarias.
-\item \textbf{Asimetría:} transformación $\log(1+x)$ de CPK, creatinina y plaquetas.
-\item \textbf{Atípicos:} winsorización a los percentiles 1--99, implementada con un transformador propio (\h{Winsorizador}).
-\item \textbf{Escalado:} estandarización $z=(x-\mu)/\sigma$.
-\item \textbf{Codificación:} las variables binarias se codifican con \h{OneHotEncoder(drop='if\_binary')}, que también admite categorías no vistas.
-\end{enumerate}
+\subsection{Módulo 1: núcleo predictivo}
+Un \texttt{ColumnTransformer} dentro del \texttt{Pipeline} [15, 17] aprende sus parámetros solo con el entrenamiento de cada partición: imputación (mediana o moda), $\log(1+x)$ de CPK, creatinina y plaquetas, winsorización a los percentiles 1–99, estandarización y \texttt{OneHotEncoder}. Se comparan regresión logística, SVM-RBF, Random Forest (300 árboles) [5] y Gradient Boosting; los tres primeros con \texttt{class\_weight='balanced'}. Se reserva un hold-out estratificado del 20 \% (60 pacientes) y sobre los 239 restantes se aplica validación cruzada estratificada repetida 5×5 (25 estimaciones). Métrica principal: F1; también recall, precisión, ROC-AUC y, en el hold-out, la puntuación de Brier.
 
-\textbf{Modelos.} Se comparan cuatro clasificadores con fundamentos distintos:
-\begin{itemize}
-\item \textbf{Regresión logística}: línea base lineal e interpretable.
-\item \textbf{SVM} con kernel RBF: márgenes en un espacio no lineal.
-\item \textbf{Random Forest}, con 300 árboles: \textit{bagging} de árboles \cite{breiman}.
-\item \textbf{Gradient Boosting}: \textit{boosting} de árboles de profundidad 2.
-\end{itemize}
-Los tres primeros usan \h{class\_weight='balanced'} para compensar el desbalance.
-
-\textbf{Validación.} Primero se reserva un \textit{hold-out} estratificado del 20\,\% (60 pacientes) que solo se usa al final. Sobre el 80\,\% restante (239 pacientes) se aplica una validación cruzada estratificada \textbf{repetida 5×5}, es decir, 25 estimaciones por modelo. Repetir la validación es importante con una muestra tan pequeña, porque una sola partición 5-\textit{fold} es muy ruidosa. Las métricas son:
-\begin{itemize}
-\item \textbf{F1}, la métrica principal, porque equilibra los dos errores en la clase minoritaria;
-\item \textbf{recall} o sensibilidad, que mide los fallecimientos detectados;
-\item \textbf{precisión}, \textbf{exactitud balanceada} y \textbf{ROC-AUC}, esta última independiente del umbral;
-\item en el \textit{hold-out}, además, la \textbf{puntuación de Brier}, que mide la calibración de las probabilidades.
-\end{itemize}
-
-\subsection{Módulo 3: algoritmo genético}\label{sec:met3}
-\textbf{Cromosoma.} Tiene codificación mixta de 16 genes: $[b_1,\dots,b_{11}\,|\,i_{\text{árboles}}, i_{\text{prof}}, i_{\text{hoja}}, i_{\text{mf}}, i_{\text{umbral}}]$.
-\begin{itemize}
-\item Los genes binarios $b_j$ indican si se usa la variable $j$.
-\item Los genes enteros son índices sobre listas de valores permitidos:
-\begin{itemize}
-\item árboles: $\{100,200,300\}$;
-\item profundidad máxima: $\{3,4,5,6,8,\text{ilimitada}\}$;
-\item mínimo de muestras por hoja: $\{1,2,3,5,8,12\}$;
-\item \h{max\_features}: $\{\sqrt{p},\log_2 p,0{,}5,0{,}8\}$;
-\item umbral de decisión: $\{0{,}30,0{,}35,\dots,0{,}60\}$.
-\end{itemize}
-\end{itemize}
-El espacio tiene $2^{11}\times3\times6\times6\times4\times7\approx 6{,}2$ millones de configuraciones, demasiadas para una búsqueda exhaustiva.
-
-\textbf{Aptitud.} Para cada cromosoma se obtienen predicciones de probabilidad \emph{fuera de la partición} con validación cruzada estratificada 5-\textit{fold}, repetida con 2 semillas, \textbf{solo sobre el conjunto de entrenamiento}. Con ellas se calcula el F1 al umbral codificado:
+\subsection{Módulo 3: algoritmo genético}
+Cromosoma mixto de 16 genes: 11 binarios (uso de cada variable) y 5 enteros que indexan el número de árboles \{100, 200, 300\}, la profundidad \{3, 4, 5, 6, 8, ilimitada\}, las muestras por hoja \{1, 2, 3, 5, 8, 12\}, \texttt{max\_features} y el umbral \{0,30, \dots, 0,60\}: unos 6,2 millones de configuraciones. La aptitud es el F1 de validación cruzada 5-fold (2 semillas) solo sobre el entrenamiento, penalizado por el número de variables:
 \begin{equation}
-\text{aptitud}(c) = \overline{F_1}(c) - \lambda\,\lVert b(c)\rVert_1,\qquad \lambda = 0{,}003 .
+\text{aptitud}(c) = F_1(c) - \lambda\,\lVert b(c)\rVert_1,\qquad \lambda = 0{,}003 .
 \end{equation}
-La penalización favorece los modelos parsimoniosos, más fáciles de usar en la consulta, porque piden menos análisis, y de explicar. Una caché evita reevaluar cromosomas repetidos.
+Operadores: torneo ($k=3$), cruce uniforme ($p_c = 0{,}85$), mutación de bit y de gen entero, elitismo de 2 y reparación. Población de 20 durante 15 generaciones; el individuo inicial es la configuración por defecto. Línea base: búsqueda aleatoria con el mismo número de evaluaciones.
 
-\textbf{Operadores.} Se usan los vistos en la asignatura:
-\begin{itemize}
-\item \textbf{selección} por torneo ($k=3$);
-\item \textbf{cruce uniforme} ($p_c=0{,}85$);
-\item \textbf{mutación} por inversión de bit ($p=1/11$ por gen binario) y por reinicio aleatorio ($p=0{,}15$ por gen entero);
-\item \textbf{elitismo} de 2 individuos y reparación de cromosomas sin variables.
-\end{itemize}
-La población es de 20 individuos durante 15 generaciones. El individuo inicial 0 es la configuración por defecto del Módulo 1, y así se garantiza que el AG nunca empeora la referencia. \textbf{Línea base:} una búsqueda aleatoria con exactamente el mismo número de evaluaciones de la aptitud.
+\subsection{Módulo 2A: inferencia difusa}
+Controlador Mamdani en \emph{scikit-fuzzy} (mín./máx., centroide) con tres entradas: riesgo ML (bajo, medio, alto), FE (muy reducida, reducida, conservada; cortes de la ESC 2021 [3]) y creatinina (normal, elevada, muy elevada). La salida es una prioridad 0–100 con cuatro categorías: \textbf{Rutina} (< 30, control en 3–6 meses), \textbf{Control cercano} (30–55, 4–6 semanas), \textbf{Prioritaria} (55–75, cardiología en < 2 semanas) y \textbf{Crítica} (≥ 75, valoración inmediata). Las 13 reglas (Tabla~\ref{tab:difusas}) cubren todo el espacio; D3 y D10 corrigen posibles sobre- e infraestimaciones del ML.
 
-\subsection{Módulo 2A: sistema de inferencia difusa}\label{sec:met2a}
-Es un controlador Mamdani (mínimo para AND, máximo para OR y para la agregación, complemento $1-\mu$ para NOT y defuzzificación por centroide), implementado con \textit{scikit-fuzzy} \cite{russell}. Tiene tres entradas:
-\begin{itemize}
-\item el \textbf{riesgo ML}, en $[0,1]$, con los conjuntos bajo, medio y alto;
-\item la \textbf{fracción de eyección}, en el rango 10--80\,\%, con los conjuntos muy reducida, reducida y conservada;
-\item la \textbf{creatinina}, en el rango 0,5--5\,mg/dL, con los conjuntos normal, elevada y muy elevada.
-\end{itemize}
-Los cortes se inspiran en las guías de la Sociedad Europea de Cardiología \cite{esc}: FE $\le40$\,\% es IC con FE reducida y FE $\ge50$\,\% es FE conservada. La salida es la \textbf{prioridad} de seguimiento, en $[0,100]$, con los conjuntos rutina, control, prioritaria y crítica (Figura~\ref{fig:mf}). La prioridad se traduce en cuatro categorías con acción asociada:
-\begin{itemize}
-\item \textbf{Rutina} ($<30$): control en 3--6 meses.
-\item \textbf{Control cercano} (30--55): reevaluación en 4--6 semanas.
-\item \textbf{Prioritaria} (55--75): cardiología en menos de 2 semanas.
-\item \textbf{Crítica} ($\ge75$): valoración inmediata.
-\end{itemize}
-Las 13 reglas (Tabla~\ref{tab:reglas}) cubren todo el espacio de entrada, y esa cobertura se comprueba en las pruebas unitarias. Incluyen dos reglas de \emph{discrepancia}:
-\begin{itemize}
-\item \textbf{D3} modera un riesgo ML alto cuando la FE y el riñón son normales (posible sobreestimación).
-\item \textbf{D10} eleva un riesgo ML bajo cuando la FE es muy reducida y el riñón está afectado (posible infraestimación).
-\end{itemize}
-
-\begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{figuras/difuso_membresia.png}
-\vspace{-14pt}\caption{Funciones de pertenencia de las tres entradas y de la salida del sistema difuso.}\label{fig:mf}
+\begin{figure}[htb]\centering
+\includegraphics[width=\textwidth]{../resultados/figuras/difuso_membresia.png}
+\caption{Funciones de pertenencia de las entradas y de la salida del sistema difuso.}
 \end{figure}
 
-\begin{table}[H]\centering\small
-\caption{Base de reglas difusas (resumen). «R» es el riesgo ML.}\label{tab:reglas}
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}lll@{\hspace{4mm}}lll@{}}\toprule
-\textbf{Id} & \textbf{Antecedente} & \textbf{Prioridad} & \textbf{Id} & \textbf{Antecedente} & \textbf{Prioridad}\\\midrule
-D1 & R alto $\wedge$ (FE muy red. $\vee$ creat. muy elev.) & crítica & D8 & R medio $\wedge$ FE cons. $\wedge$ creat. normal & rutina\\
-D2 & R alto $\wedge$ FE reducida & prioritaria & D9 & R medio $\wedge$ creat. elevada & control\\
-D3 & R alto $\wedge$ FE cons. $\wedge$ creat. normal & control & D10 & R bajo $\wedge$ FE muy red. $\wedge$ creat. $\ge$ elevada & prioritaria\\
-D4 & R alto $\wedge$ creat. elevada & prioritaria & D11 & R bajo $\wedge$ (FE muy red. $\vee$ creat. muy elev.) & control\\
-D5 & R medio $\wedge$ FE muy reducida & prioritaria & D12 & R bajo $\wedge$ $\neg$FE muy red. $\wedge$ $\neg$creat. muy elev. & rutina\\
-D6 & R medio $\wedge$ creat. muy elevada & prioritaria & D13 & R alto $\wedge$ FE muy red. $\wedge$ creat. muy elev. & crítica\\
-D7 & R medio $\wedge$ FE red. $\wedge$ $\neg$creat. muy elev. & control & & & \\\bottomrule
+\begin{table}[htb]\centering\scriptsize
+\caption{Base de reglas difusas (resumen). «R» es el riesgo ML.}\label{tab:difusas}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lll@{\hspace{1.2em}}lll@{}}\toprule
+Id & Antecedente & Prioridad & Id & Antecedente & Prioridad\\\midrule
+D1 & R alto ∧ (FE muy red. ∨ creat. muy elev.) & crítica & D8 & R medio ∧ FE cons. ∧ creat. normal & rutina\\
+D2 & R alto ∧ FE reducida & prioritaria & D9 & R medio ∧ creat. elevada & control\\
+D3 & R alto ∧ FE cons. ∧ creat. normal & control & D10 & R bajo ∧ FE muy red. ∧ creat. ≥ elevada & prioritaria\\
+D4 & R alto ∧ creat. elevada & prioritaria & D11 & R bajo ∧ (FE muy red. ∨ creat. muy elev.) & control\\
+D5 & R medio ∧ FE muy reducida & prioritaria & D12 & R bajo ∧ ¬FE muy red. ∧ ¬creat. muy elev. & rutina\\
+D6 & R medio ∧ creat. muy elevada & prioritaria & D13 & R alto ∧ FE muy red. ∧ creat. muy elev. & crítica\\
+D7 & R medio ∧ FE red. ∧ ¬creat. muy elev. & control & & & \\\bottomrule
 \end{tabular}}
 \end{table}
 
-\subsection{Módulo 2B: capa de validación con reglas de producción}\label{sec:met2b}
-El razonamiento difuso \emph{promedia}: una alarma aislada puede quedar diluida en el centroide. Algunas señales clínicas no deben promediarse, sino actuar como restricciones. Por eso añadimos un sistema experto con su propia base de hechos y un motor de \textbf{encadenamiento hacia adelante}. El conflicto entre reglas se resuelve por prioridad, con refracción, y cada disparo queda registrado en una traza explicativa. La Tabla~\ref{tab:expertas} resume las 9 reglas, organizadas en capas.
+\subsection{Módulo 2B: reglas de producción}
+El centroide difuso promedia y puede diluir una alarma aislada. Por eso un sistema experto con encadenamiento hacia adelante, resolución de conflictos por prioridad y traza explicativa aplica 9 reglas (Tabla~\ref{tab:reglas}). Usa variables que el AG descartó (sodio, anemia) como conocimiento complementario.
 
-Esta capa usa variables que el algoritmo genético \emph{descartó} para el modelo, como el sodio y la anemia. Es una decisión deliberada: aporta conocimiento complementario al del ML.
-
-\begin{table}[H]\centering\small
-\caption{Reglas de producción del Módulo 2B (la prioridad más alta se evalúa antes).}\label{tab:expertas}
-\begin{tabular}{@{}llp{6.4cm}l@{}}\toprule
-\textbf{Id} & \textbf{Prior.} & \textbf{SI} & \textbf{ENTONCES}\\\midrule
-E1 & 50 & falta la FE o la creatinina & \h{revision\_manual}\\
-E2--E5 & 40 & FE $\le$ 20\,\% / Na $<$ 130 mEq/L / creatinina $\ge$ 2,5 / edad $\ge$ 75 con anemia & añadir alarma\\
-E6 & 30 & $\ge$ 2 alarmas & \h{riesgo\_compuesto}\\
-E7 & 20 & \h{riesgo\_compuesto} & categoría $\ge$ Prioritaria\\
-E8 & 20 & $\ge$ 1 alarma & categoría $\ge$ Control cercano\\
-E9 & 10 & \h{revision\_manual} & categoría $\ge$ Control cercano\\\bottomrule
-\end{tabular}
+\begin{table}[htb]\centering\small
+\caption{Reglas de producción del Módulo 2B (mayor prioridad se evalúa antes).}\label{tab:reglas}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llll@{}}\toprule
+Id & Prior. & SI & ENTONCES\\\midrule
+E1 & 50 & falta la FE o la creatinina & revisión manual\\
+E2–E5 & 40 & FE ≤ 20 \% / Na < 130 mEq/L / creat. ≥ 2,5 / edad ≥ 75 con anemia & añadir alarma\\
+E6–E7 & 30/20 & ≥ 2 alarmas & categoría ≥ Prioritaria\\
+E8 & 20 & ≥ 1 alarma & categoría ≥ Control cercano\\
+E9 & 10 & revisión manual & categoría ≥ Control cercano\\\bottomrule
+\end{tabular}}
 \end{table}
 
-% =====================================================================
 \section{Experimentos y resultados}
-Todo es reproducible con \h{python -m sisd.experimentos}, con semilla fija 42. Los resultados se generaron con Python 3.13, \textit{scikit-learn} 1.9.1 y \textit{scikit-fuzzy} 0.5.0, en un equipo de 2 núcleos.
+Todo se reproduce con \texttt{python -m sisd.experimentos} (semilla 42; Python 3.13, scikit-learn 1.9.1, scikit-fuzzy 0.5.0).
 
 \subsection{Módulo 1: comparación de modelos}\label{sec:m1}
-\begin{table}[H]\centering\small
-\caption{Validación cruzada estratificada 5×5 sobre el entrenamiento (media ± desviación típica de 25 particiones) y resultado en el \textit{hold-out} (60 pacientes, umbral 0,5).}\label{tab:modelos}
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}l ccccc ccc@{}}\toprule
-& \multicolumn{5}{c}{\textbf{Validación cruzada 5×5 (n = 239)}} & \multicolumn{3}{c}{\textbf{\textit{Hold-out} (n = 60)}}\\\cmidrule(lr){2-6}\cmidrule(l){7-9}
-\textbf{Modelo} & \textbf{F1} & \textbf{Recall} & \textbf{Precisión} & \textbf{Exact. bal.} & \textbf{ROC-AUC} & \textbf{F1} & \textbf{ROC-AUC} & \textbf{Brier}\\\midrule
-Regresión logística & \textbf{0,654} ± 0,078 & \textbf{0,725} & 0,604 & \textbf{0,746} & 0,786 & 0,513 & 0,733 & 0,204\\
-SVM (RBF) & 0,634 ± 0,077 & 0,684 & 0,598 & 0,730 & \textbf{0,797} & 0,457 & 0,782 & 0,185\\
-Random Forest & 0,653 ± 0,074 & 0,684 & 0,636 & 0,745 & 0,784 & \textbf{0,619} & \textbf{0,791} & \textbf{0,178}\\
-Gradient Boosting & 0,554 ± 0,090 & 0,504 & \textbf{0,638} & 0,680 & 0,771 & 0,571 & 0,770 & 0,195\\\bottomrule
+\begin{table}[htb]\centering\small
+\caption{Validación cruzada 5×5 (media de 25 particiones) y hold-out (60 pacientes, umbral 0,5).}\label{tab:modelos}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lccccc@{\hspace{1.2em}}ccc@{}}\toprule
+& \multicolumn{5}{c}{Validación cruzada (n = 239)} & \multicolumn{3}{c}{Hold-out (n = 60)}\\\cmidrule(r){2-6}\cmidrule(l){7-9}
+Modelo & F1 & Recall & Prec. & Ex. bal. & AUC & F1 & AUC & Brier\\\midrule
+Regresión logística & 0,654 ± 0,078 & 0,725 & 0,604 & 0,746 & 0,786 & 0,513 & 0,733 & 0,204\\
+SVM (RBF) & 0,634 ± 0,077 & 0,684 & 0,598 & 0,730 & 0,797 & 0,457 & 0,782 & 0,185\\
+\textbf{Random Forest} & 0,653 ± 0,074 & 0,684 & 0,636 & 0,745 & 0,784 & \textbf{0,619} & \textbf{0,791} & \textbf{0,178}\\
+Gradient Boosting & 0,554 ± 0,090 & 0,504 & 0,638 & 0,680 & 0,771 & 0,571 & 0,770 & 0,195\\\bottomrule
 \end{tabular}}
 \end{table}
 
-\textbf{Análisis.}
-\begin{itemize}
-\item En validación cruzada, la regresión logística, el Random Forest y la SVM son \textbf{estadísticamente indistinguibles}: sus diferencias de F1 (≤ 0,02) son muy inferiores a la desviación típica entre particiones (≈ 0,075; Figura~\ref{fig:modelos}).
-\item Gradient Boosting queda claramente por detrás en recall (0,504), porque no compensa el desbalance de clases.
-\item En el \textit{hold-out}, el Random Forest es el mejor en F1, AUC y calibración (Brier 0,178). Las probabilidades del modelo son la entrada del sistema difuso, así que su calibración importa.
-\end{itemize}
-Por estas razones elegimos el Random Forest como modelo base para optimizar. Hay además dos motivos de diseño:
-\begin{itemize}
-\item es \textbf{invariante a la escala}, lo que lo hace robusto frente a los atípicos residuales;
-\item sus hiperparámetros forman un espacio discreto rico, adecuado para el algoritmo genético.
-\end{itemize}
-La caída del F1 de la regresión logística entre la validación cruzada (0,654) y el \textit{hold-out} (0,513) ilustra la varianza de evaluar con solo 60 pacientes: cada fallecimiento mal clasificado mueve el recall 5,3 puntos.
+En validación cruzada, regresión logística, SVM y Random Forest empatan: sus diferencias de F1 (≤ 0,02) son muy inferiores a la desviación entre particiones (≈ 0,075; Figura~\ref{fig:f1}). Gradient Boosting pierde recall (0,504) por no compensar el desbalance. En el hold-out, el Random Forest es el mejor en F1, AUC y calibración (Figura~\ref{fig:holdout}); como su probabilidad alimenta el sistema difuso, lo elegimos como modelo base. Además, es invariante a la escala y sus hiperparámetros forman un espacio discreto adecuado para el AG.
 
-\begin{figure}[H]\centering
-\includegraphics[width=0.62\textwidth]{figuras/modelos_f1.png}
-\vspace{-8pt}\caption{Distribución del F1 en las 25 particiones: los intervalos de los tres mejores modelos se solapan.}\label{fig:modelos}
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\textwidth]{../resultados/figuras/modelos_f1.png}
+\caption{Distribución del F1 en las 25 particiones: los tres mejores modelos se solapan.}\label{fig:f1}
 \end{figure}
 
-\textbf{Fuga de información y robustez.}
-\begin{itemize}
-\item Si se añade la variable \h{time}, el Random Forest alcanza F1 = 0,763 y AUC = 0,920 en validación cruzada. La mejora es \emph{espuria}: un sistema que la usara solo «predeciría» el desenlace de pacientes cuyo seguimiento ya terminó.
-\item Al inyectar valores faltantes completamente aleatorios (MCAR) en las seis variables continuas, el pipeline sigue funcionando gracias a la imputación. Con un 10\,\% de huecos, el F1 baja de 0,653 a 0,615 (AUC de 0,784 a 0,770). Con un 20\,\%, el F1 es 0,631 (AUC 0,766). La degradación es moderada y no monótona por el ruido de la simulación.
-\end{itemize}
-
-\subsection{Módulo 3: optimización con el algoritmo genético}
-\begin{figure}[H]\centering
-\includegraphics[width=0.98\textwidth]{figuras/ag_convergencia.png}
-\vspace{-8pt}\caption{Izquierda: aptitud del mejor individuo y media de la población frente a la búsqueda aleatoria, con el mismo presupuesto de 234 evaluaciones. Derecha: frecuencia con que cada variable aparece en los 20 mejores individuos evaluados.}\label{fig:ag}
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\textwidth]{fig/figC_holdout.pdf}
+\caption{Hold-out: F1, AUC y puntuación de Brier de los cuatro modelos. El Random Forest es el mejor calibrado.}\label{fig:holdout}
 \end{figure}
 
-El AG realizó 234 evaluaciones de la aptitud en 220\,s (Figura~\ref{fig:ag}). Su mejor individuo usa solo \textbf{3 variables} (edad, fracción de eyección y creatinina), con 100 árboles, profundidad máxima 6, mínimo 2 muestras por hoja, \h{max\_features} = 0,5 y \textbf{umbral 0,45}. Alcanza un F1 de validación de 0,680 (aptitud 0,671), frente a 0,630 de la configuración por defecto (aptitud 0,597). La búsqueda aleatoria, con el mismo presupuesto, llegó a una aptitud de 0,641 (F1 0,659, con 6 variables).
+\textbf{Fuga y robustez.} Con \texttt{time}, el Random Forest alcanza F1 = 0,763 y AUC = 0,920, una mejora espuria. Al inyectar faltantes aleatorios (MCAR) en las variables continuas, el F1 baja solo a 0,615 con un 10 \% y a 0,631 con un 20 \% (Figura~\ref{fig:fuga}).
 
-La convergencia muestra los dos regímenes clásicos: \emph{exploración} en las primeras generaciones, con una media de población que crece de 0,54 a 0,61, y \emph{explotación} a partir de la evaluación ≈ 100. El elitismo garantiza que el mejor individuo no empeore.
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\textwidth]{fig/figB_fuga.pdf}
+\caption{Efecto de la fuga de información (\texttt{time}) y de los valores faltantes simulados sobre el Random Forest.}\label{fig:fuga}
+\end{figure}
 
-\begin{table}[H]\centering\small
-\caption{Evaluación final en el \textit{hold-out} (60 pacientes), nunca usado durante la optimización.}\label{tab:ag}
+\subsection{Módulo 3: algoritmo genético}
+En 234 evaluaciones (220 s) el AG halló un modelo con solo 3 variables (edad, FE y creatinina), 100 árboles, profundidad 6, 2 muestras por hoja, \texttt{max\_features} = 0,5 y umbral 0,45: F1 de validación 0,680 (aptitud 0,671) frente a 0,630 por defecto. La búsqueda aleatoria llegó a una aptitud de 0,641 con 6 variables (Figura~\ref{fig:ag}). La FE y la creatinina aparecen en el 100 \% de los 20 mejores individuos y la edad en el 95 \%: el AG redescubrió el resultado de Chicco y Jurman [2].
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\textwidth]{../resultados/figuras/ag_convergencia.png}
+\caption{Izquierda: convergencia del AG frente a la búsqueda aleatoria (mismo presupuesto). Derecha: frecuencia de cada variable en los 20 mejores individuos.}\label{fig:ag}
+\end{figure}
+
+\begin{table}[htb]\centering\small
+\caption{Evaluación final en el hold-out (60 pacientes), nunca usado durante la optimización.}\label{tab:ag}
 \begin{tabular}{@{}lcccccc@{}}\toprule
-\textbf{Configuración del Random Forest} & \textbf{Variables} & \textbf{Umbral} & \textbf{F1} & \textbf{Recall} & \textbf{Precisión} & \textbf{ROC-AUC}\\\midrule
+Configuración & Variables & Umbral & F1 & Recall & Precisión & AUC\\\midrule
 Por defecto (Módulo 1) & 11 & 0,50 & 0,619 & 0,684 & 0,565 & 0,791\\
 Búsqueda aleatoria & 6 & 0,45 & 0,537 & 0,579 & 0,500 & 0,772\\
-\rowcolor{suave}\textbf{Optimizada por el AG} & \textbf{3} & 0,45 & \textbf{0,636} & \textbf{0,737} & 0,560 & \textbf{0,809}\\\bottomrule
+\textbf{Optimizada por el AG} & \textbf{3} & 0,45 & \textbf{0,636} & \textbf{0,737} & 0,560 & \textbf{0,809}\\\bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Interpretación crítica.}
-\begin{enumerate}
-\item El AG redescubrió de forma autónoma el resultado de Chicco y Jurman \cite{chicco}: la FE y la creatinina están en el 100\,\% de los 20 mejores individuos, y la edad en el 95\,\%. CPK, plaquetas, sodio y anemia no aparecen en ninguno. Esta coincidencia con la literatura es una validación externa de la búsqueda.
-\item Reducir el modelo de 11 a 3 variables \emph{mejora} el F1, el recall y el AUC en la prueba. Para el uso clínico, este es el beneficio más importante: el modelo solo necesita tres datos que se obtienen en cualquier consulta.
-\item La ganancia en la prueba (+0,017 de F1) es menor que en la validación (+0,050). Es el sesgo optimista esperado al seleccionar sobre la misma estimación que se maximiza \cite{varma}. Con 60 pacientes, la diferencia equivale a uno o dos casos. Por eso presentamos la mejora como \emph{consistente}, no como concluyente.
-\item El AG supera a la búsqueda aleatoria en la validación y en la prueba. La búsqueda aleatoria encontró un modelo con más variables que generaliza peor.
-\end{enumerate}
-
-\subsection{Módulo 2: comportamiento del sistema difuso}
-La Figura~\ref{fig:sup} muestra las superficies de decisión.
-\begin{itemize}
-\item La prioridad crece de forma \textbf{monótona y suave} con el riesgo ML.
-\item Una FE muy reducida o una creatinina muy elevada desplazan las fronteras: con FE $<$ 30\,\%, un riesgo de 0,35 ya produce «prioritaria».
-\item No hay saltos bruscos, a diferencia de un umbral único: dos pacientes con riesgos de 0,44 y 0,46 reciben prioridades parecidas.
-\end{itemize}
-
-\begin{figure}[H]\centering
-\includegraphics[width=0.9\textwidth]{figuras/difuso_superficies.png}
-\vspace{-8pt}\caption{Superficies de prioridad del sistema difuso con las fronteras de categoría (30, 55 y 75).}\label{fig:sup}
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\textwidth]{fig/figD_ag.pdf}
+\caption{Métricas en el hold-out de las tres configuraciones del Random Forest.}\label{fig:agbar}
 \end{figure}
 
-\subsection{Evaluación del sistema integrado}
-Evaluamos el sistema completo en dos conjuntos:
-\begin{itemize}
-\item las predicciones \emph{fuera de partición} de los 239 pacientes de entrenamiento, más estables;
-\item el \textit{hold-out} de 60 pacientes.
-\end{itemize}
-La pregunta clave para un sistema de triaje es si las categorías \textbf{ordenan el riesgo real} (Figura~\ref{fig:sis} y Tabla~\ref{tab:sis}).
+Reducir de 11 a 3 variables mejora F1, recall y AUC en la prueba (Tabla~\ref{tab:ag}, Figura~\ref{fig:agbar}), y el modelo solo pide tres datos de cualquier consulta. La ganancia en la prueba (+0,017) es menor que en validación (+0,050): es el sesgo optimista esperado [12] y equivale a uno o dos pacientes, por lo que la mejora es consistente pero no concluyente.
 
-\begin{figure}[H]\centering
-\includegraphics[width=0.98\textwidth]{figuras/sistema_categorias.png}
-\vspace{-8pt}\caption{Izquierda: mortalidad observada en cada categoría final. Derecha: relación entre el riesgo ML y la prioridad difusa (en el entrenamiento, fuera de partición); los pacientes con borde negro fallecieron.}\label{fig:sis}
+\subsection{Módulo 2: sistema difuso y sistema integrado}
+La prioridad crece de forma suave y monótona con el riesgo; una FE < 30 \% o una creatinina alta desplazan las fronteras, de modo que con un riesgo de 0,35 el paciente ya es «prioritario» (Figura~\ref{fig:sup}). Dos pacientes con riesgos de 0,44 y 0,46 reciben prioridades parecidas, sin el salto de un umbral único.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\textwidth]{../resultados/figuras/difuso_superficies.png}
+\caption{Superficies de prioridad del sistema difuso con las fronteras de categoría (30, 55 y 75).}\label{fig:sup}
 \end{figure}
 
-\begin{table}[H]\centering\small
-\caption{Rendimiento a nivel de decisión. La «carga» es la fracción de pacientes que reciben atención adelantada. «ML» usa el umbral 0,45 del AG.}\label{tab:sis}
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}l cccccc c cccccc@{}}\toprule
-& \multicolumn{6}{c}{\textbf{Entrenamiento, fuera de partición (n = 239, 77 eventos)}} && \multicolumn{6}{c}{\textbf{\textit{Hold-out} (n = 60, 19 eventos)}}\\\cmidrule(lr){2-7}\cmidrule(l){9-14}
-\textbf{Regla de alerta} & Sens. & Espec. & VPP & F1 & Carga & Perdidos && Sens. & Espec. & VPP & F1 & Carga & Perdidos\\\midrule
-ML (riesgo $\ge$ 0,45) & 0,740 & 0,790 & 0,626 & \textbf{0,679} & 0,381 & 20 && 0,737 & 0,732 & 0,560 & \textbf{0,636} & 0,417 & 5\\
-ML con la misma carga que el SSD & 0,818 & 0,679 & 0,548 & 0,656 & 0,481 & 14 && 0,789 & 0,659 & 0,517 & 0,625 & 0,483 & 4\\
-SSD: Control cercano o más & \textbf{0,844} & 0,691 & 0,565 & 0,677 & 0,481 & \textbf{12} && \textbf{0,789} & 0,659 & 0,517 & 0,625 & 0,483 & \textbf{4}\\
-SSD: Prioritaria o Crítica & 0,636 & \textbf{0,846} & \textbf{0,662} & 0,649 & 0,310 & 28 && 0,474 & \textbf{0,829} & \textbf{0,563} & 0,514 & 0,267 & 10\\\bottomrule
+\FloatBarrier
+El sistema completo se evaluó con las predicciones fuera de partición de los 239 pacientes de entrenamiento y con el hold-out (Tabla~\ref{tab:decision}). La mortalidad crece de forma monótona con la categoría: Rutina 9,7 \% (12/124; VPN 0,90), Control cercano 39,0 \% (16/41), Prioritaria 58,8 \% (20/34) y Crítica 72,5 \% (29/40). En el hold-out el patrón se mantiene salvo en Crítica (3 de 7, intervalo muy amplio; Figura~\ref{fig:mort}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\textwidth]{fig/figE_mortalidad.pdf}
+\caption{Mortalidad observada por categoría final del SSD en el entrenamiento (fuera de partición) y en el hold-out.}\label{fig:mort}
+\end{figure}
+
+\begin{table}[htb]\centering\small
+\caption{Rendimiento a nivel de decisión. «Carga»: fracción de pacientes con atención adelantada; «Perd.»: fallecidos sin alerta.}\label{tab:decision}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccc@{\hspace{1.2em}}cccc@{}}\toprule
+& \multicolumn{4}{c}{Entrenamiento (n = 239, 77 eventos)} & \multicolumn{4}{c}{Hold-out (n = 60, 19 eventos)}\\\cmidrule(r){2-5}\cmidrule(l){6-9}
+Regla de alerta & Sens. & Espec. & Carga & Perd. & Sens. & Espec. & Carga & Perd.\\\midrule
+ML (riesgo ≥ 0,45) & 0,740 & 0,790 & 0,381 & 20 & 0,737 & 0,732 & 0,417 & 5\\
+ML con la misma carga que el SSD & 0,818 & 0,679 & 0,481 & 14 & 0,789 & 0,659 & 0,483 & 4\\
+SSD: Control cercano o más & \textbf{0,844} & 0,691 & 0,481 & \textbf{12} & 0,789 & 0,659 & 0,483 & 4\\
+SSD: Prioritaria o Crítica & 0,636 & \textbf{0,846} & 0,310 & 28 & 0,474 & 0,829 & 0,267 & 10\\\bottomrule
 \end{tabular}}
 \end{table}
 
-\textbf{Gradiente de mortalidad.} En el conjunto fuera de partición, la mortalidad crece de forma monótona con la categoría:
-\begin{itemize}
-\item \textbf{Rutina:} 9,7\,\% (12 de 124). Su valor predictivo negativo es 0,90.
-\item \textbf{Control cercano:} 39,0\,\% (16 de 41).
-\item \textbf{Prioritaria:} 58,8\,\% (20 de 34).
-\item \textbf{Crítica:} 72,5\,\% (29 de 40).
-\end{itemize}
-Es decir, la categoría Crítica concentra 7,5 veces más mortalidad que la Rutina. En el \textit{hold-out} se mantiene el patrón (12,9\,\% → 46,2\,\% → 66,7\,\%), salvo en la categoría Crítica: 3 de 7 fallecidos, con un intervalo de confianza muy amplio para $n=7$.
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\textwidth]{fig/figF_decision.pdf}
+\caption{Sensibilidad, especificidad y carga de cada regla de alerta, y fallecidos que no recibieron alerta (entrenamiento).}\label{fig:dec}
+\end{figure}
 
-\textbf{Comparación con el ML aislado.} El AUC de la prioridad difusa (0,792) es similar al del riesgo ML (0,809). Era lo esperable: el módulo difuso \textbf{no pretende discriminar mejor}, porque reutiliza la FE y la creatinina que el modelo ya contiene, sino \textbf{traducir} el riesgo en acciones graduadas y explicables. Con la misma carga de trabajo (48\,\%), el umbral «Control cercano o más» del SSD detecta 2 fallecimientos más que el ML en el entrenamiento (12 perdidos frente a 14) y los mismos en la prueba. Además, el SSD ofrece dos puntos de operación con significado clínico: «control o más», orientado a la sensibilidad (0,84), y «prioritaria o más», orientado a la especificidad (0,85). El ML, en cambio, entrega un único umbral sin semántica.
+El AUC de la prioridad difusa (0,792) es similar al del riesgo ML (0,809), lo esperable porque reutiliza la FE y la creatinina: su objetivo no es discriminar más, sino traducir el riesgo en acciones. Con la misma carga (48 \%), «Control cercano o más» pierde 12 fallecimientos frente a 14 del ML (Figura~\ref{fig:dec}) y ofrece dos puntos de operación con significado clínico. La capa 2B elevó la categoría de 7 pacientes, de los cuales fallecieron 4 (57 \% frente al 32 \% de prevalencia).
 
-\textbf{Aportación de las reglas expertas.} La capa 2B elevó la categoría de 7 pacientes del entrenamiento, de los cuales \textbf{4 fallecieron} (57\,\%, frente al 32\,\% de prevalencia). Las alarmas que el ML no ve, como la hiponatremia o la fragilidad, identificaron pacientes subestimados. En el \textit{hold-out} no se disparó ningún ajuste. Además, ante datos clave ausentes, la regla E9 impide clasificar como «Rutina» y marca el caso para revisión manual, en lugar de decidir con un valor imputado.
 
-\textbf{Ejemplo de explicación} (paciente del \textit{hold-out}, salida literal del sistema):
-\begin{center}\fcolorbox{acento}{suave}{\parbox{0.9\textwidth}{\small\ttfamily
-Probabilidad estimada de evento (ML): 74\%\\
-Prioridad difusa: 85.2/100 → Crítica\\
-Reglas difusas más activas:\\
-\hspace*{1em}D1 (0.68): Riesgo ML alto y disfunción grave (cardíaca o renal) → crítica\\
-\hspace*{1em}D5 (0.06): Riesgo ML medio con FE muy reducida → prioritaria\\
-CATEGORÍA FINAL: CRÍTICA · Acción: valoración inmediata y considerar ingreso.}}\end{center}
 
-% =====================================================================
+\noindent\begin{minipage}{\textwidth}\textbf{Ejemplo de explicación} (paciente del hold-out, salida literal):
+\begin{center}\parbox{0.88\textwidth}{\footnotesize\ttfamily
+Probabilidad estimada de evento (ML): 74 \% · Prioridad difusa: 85.2/100 → Crítica\\
+D1 (0.68): Riesgo ML alto y disfunción grave (cardíaca o renal) → crítica\\
+D5 (0.06): Riesgo ML medio con FE muy reducida → prioritaria\\
+CATEGORÍA FINAL: CRÍTICA · Acción: valoración inmediata y considerar ingreso.}\end{center}\end{minipage}
+
+\FloatBarrier
 \section{Discusión crítica y limitaciones}
-\begin{itemize}
-\item \textbf{Tamaño y origen de la muestra.} Son 299 pacientes de un único centro de Pakistán, con un seguimiento de unos 9 meses. La varianza de las estimaciones es grande (± 0,075 de F1 entre particiones), y no podemos afirmar que el sistema generalice a la población cubana sin una \textbf{validación externa}.
-\item \textbf{Sobreajuste de la selección.} El AG maximiza una estimación ruidosa y su ganancia se reduce en la prueba. Una validación cruzada \emph{anidada}, con el AG dentro de cada partición externa, daría una estimación insesgada a un coste computacional unas 5 veces mayor.
-\item \textbf{Redundancia de información.} El sistema difuso usa la FE y la creatinina, que ya están en el modelo. Esto mejora la interpretabilidad pero no la discriminación. Una alternativa sería alimentarlo con variables descartadas por el AG o con información no incluida en el dataset, como la clase NYHA o el NT-proBNP.
-\item \textbf{Conocimiento experto no validado.} Las funciones de pertenencia y las reglas se basan en guías clínicas e intervalos de referencia de la literatura, pero no las ha revisado un cardiólogo. Ajustarlas con expertos, o con el propio AG en un esquema genético-difuso, es el siguiente paso natural.
-\item \textbf{Equidad.} El AG no seleccionó la variable \h{sex}, así que el modelo final no la usa directamente. Aun así, convendría auditar el rendimiento por sexo y edad antes de cualquier uso.
-\item \textbf{Calibración.} Las probabilidades del Random Forest con \h{class\_weight} están desplazadas respecto a las frecuencias reales. Una calibración isotónica haría más fiel la entrada «riesgo ML» del sistema difuso.
-\end{itemize}
+\textbf{Muestra.} 299 pacientes de un único centro de Pakistán y unos 9 meses de seguimiento; la varianza es grande (± 0,075 de F1) y no se puede afirmar la generalización a la población cubana sin validación externa.
+\textbf{Sobreajuste de la selección.} El AG maximiza una estimación ruidosa; una validación cruzada anidada daría una estimación insesgada a unas 5 veces el coste.
+\textbf{Redundancia.} El sistema difuso reutiliza variables del modelo: gana interpretabilidad, no discriminación.
+\textbf{Conocimiento sin validar.} Funciones de pertenencia y reglas siguen guías publicadas, pero no las ha revisado un cardiólogo.
+\textbf{Calibración y equidad.} Las probabilidades del Random Forest con \texttt{class\_weight} están desplazadas (convendría una calibración isotónica) y falta auditar el rendimiento por sexo y edad.
 
-% =====================================================================
 \section{Conclusiones}
-Hemos construido un sistema de soporte a la decisión en el que las tres áreas de la IA cooperan:
-\begin{itemize}
-\item el \textbf{algoritmo genético} encontró un modelo más simple y mejor (3 variables, F1 = 0,636 y AUC = 0,809 en la prueba) y redescubrió por sí solo los dos biomarcadores que señala la literatura;
-\item el \textbf{Random Forest} estima el riesgo con datos que se obtienen en cualquier consulta;
-\item el \textbf{módulo difuso y las reglas expertas} convierten esa probabilidad en cuatro categorías con un gradiente de mortalidad monótono (del 9,7\,\% al 72,5\,\%), con una acción concreta y una explicación trazable para cada paciente.
-\end{itemize}
-El resultado no es un mejor clasificador, sino una mejor \emph{herramienta de decisión}.
+Construimos un sistema de soporte a la decisión en el que los tres módulos funcionan encadenados: el algoritmo genético configura el modelo, el Random Forest estima el riesgo y la lógica difusa con las reglas expertas lo convierte en una acción explicada.
 
-\textbf{Pregunta de reflexión: ¿por qué es insuficiente confiar solo en la exactitud de un modelo (incluso de \textit{deep learning}) en decisiones críticas, y cómo lo resuelve la integración con un módulo de conocimiento o incertidumbre?}
+En el Módulo 1, regresión logística, SVM y Random Forest resultaron equivalentes en validación cruzada (F1 de 0,634 a 0,654); elegimos el Random Forest por ser el mejor en la prueba (F1 = 0,619) y el mejor calibrado (Brier = 0,178), y excluimos \texttt{time} porque inflaba el AUC hasta 0,920. En el Módulo 3, el AG superó a la búsqueda aleatoria con el mismo presupuesto y redujo el modelo a edad, FE y creatinina, con lo que el F1 en la prueba subió de 0,619 a 0,636 y el recall de 0,684 a 0,737. En el Módulo 2, las cuatro categorías ordenan la mortalidad real del 9,7 \% (Rutina) al 72,5 \% (Crítica) y, con la misma carga, dejan 12 fallecidos sin alerta frente a 14 del ML aislado.
 
-Nuestros propios resultados dan cuatro razones:
-\begin{enumerate}
-\item \textbf{La exactitud oculta el error que importa.} Con un 32\,\% de fallecimientos, un modelo que declarase «sobrevive» a todos tendría un 68\,\% de exactitud y no detectaría ningún caso. En medicina, un falso negativo (enviar a casa a quien va a fallecer) no cuesta lo mismo que un falso positivo (una cita adelantada). Por eso medimos el recall, el F1 y la carga de trabajo, y no la exactitud.
-\item \textbf{Una cifra alta puede ser falsa.} La variable \h{time} elevaba el AUC a 0,92, una exactitud «excelente» lograda con información del futuro. Un modelo más complejo, como una red profunda, explotaría esa fuga con más eficacia todavía. Solo el conocimiento del dominio permite detectarla.
-\item \textbf{Una probabilidad no es una decisión ni una explicación.} El médico necesita saber qué hacer y por qué. Una red profunda, además, no ofrece una justificación verificable.
-\item \textbf{El modelo no conoce lo que no está en los datos}: guías clínicas, alarmas como la hiponatremia o la fragilidad, ni qué hacer ante datos ausentes.
-\end{enumerate}
-
-El módulo de conocimiento e incertidumbre resuelve estas carencias en tres frentes:
-\begin{itemize}
-\item \textbf{La lógica difusa} representa la \emph{imprecisión} de los términos clínicos sin umbrales rígidos y produce prioridades graduadas.
-\item \textbf{Las reglas de producción} imponen \emph{restricciones de seguridad} no negociables, como «con dos alarmas, nunca rutina», y detectan datos insuficientes. Así, el sistema dice «no sé, revise» en lugar de inventar.
-\item \textbf{Ambas capas} generan una \emph{traza explicativa} auditable por el médico, que conserva la responsabilidad final.
-\end{itemize}
-En nuestro caso, esa capa identificó 7 pacientes infraestimados, de los cuales 4 fallecieron. El ML aporta la capacidad de aprender patrones de los datos; el conocimiento aporta el juicio, la seguridad y la confianza necesarios para usarlos.
-
-\textbf{Trabajo futuro:} validación externa con datos de hospitales cubanos y revisión de las reglas por cardiólogos; validación cruzada anidada; optimización genético-difusa de las funciones de pertenencia; calibración de probabilidades; e interfaz web para la consulta.
+\textbf{Pregunta de reflexión.} La exactitud es insuficiente en decisiones críticas porque oculta el error que importa (decir «sobrevive» a todos daría un 68 \% sin detectar ningún fallecimiento), puede ser falsa (\texttt{time} daba un AUC de 0,92 con información del futuro) y una probabilidad no es una decisión ni una explicación. El módulo de conocimiento e incertidumbre lo resuelve: la lógica difusa gradúa el riesgo sin umbrales rígidos, las reglas imponen restricciones de seguridad y piden revisión ante datos ausentes, y ambas dejan una traza que el médico puede auditar. El resultado no es un mejor clasificador, sino una mejor herramienta de decisión.
 
 \section*{Declaración de uso de herramientas de IA generativa}
-En cumplimiento de las orientaciones del Trabajo de Curso, declaramos que usamos el asistente de IA \textbf{Claude} (Anthropic) como apoyo para estructurar y depurar el código, generar las figuras y revisar la redacción del informe. El equipo definió el problema, revisó y comprendió cada componente, ejecutó y verificó todos los experimentos, y es responsable de la exactitud técnica del contenido. Todas las cifras reportadas proceden de la ejecución reproducible incluida en el repositorio.
-
-\section*{Contribución de los autores}
-Los cuatro autores participaron en la definición del problema, el diseño de la arquitectura, la implementación, el análisis de resultados y la redacción. M. Molina Mazón coordinó el equipo como líder.
+Declaro que usé el asistente de IA Claude (Anthropic) como apoyo para estructurar y depurar el código, generar las figuras y revisar la redacción. El autor definió el problema, comprendió cada componente, ejecutó y verificó todos los experimentos, y es responsable de la exactitud técnica del contenido. Todas las cifras proceden de la ejecución reproducible incluida en el repositorio.
 
 {\small
-\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
-\bibitem{ahmad} Ahmad, T., Munir, A., Bhatti, S.\,H., Aftab, M. y Raza, M.\,A. (2017). Survival analysis of heart failure patients: A case study. \textit{PLoS ONE}, 12(7), e0181001.
-\bibitem{chicco} Chicco, D. y Jurman, G. (2020). Machine learning can predict survival of patients with heart failure from serum creatinine and ejection fraction alone. \textit{BMC Medical Informatics and Decision Making}, 20, 16.
-\bibitem{esc} McDonagh, T.\,A. \textit{et al.} (2021). 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. \textit{European Heart Journal}, 42(36), 3599--3726.
-\bibitem{savarese} Savarese, G. y Lund, L.\,H. (2017). Global public health burden of heart failure. \textit{Cardiac Failure Review}, 3(1), 7--11.
-\bibitem{breiman} Breiman, L. (2001). Random forests. \textit{Machine Learning}, 45, 5--32.
-\bibitem{zadeh} Zadeh, L.\,A. (1965). Fuzzy sets. \textit{Information and Control}, 8(3), 338--353.
-\bibitem{mamdani} Mamdani, E.\,H. y Assilian, S. (1975). An experiment in linguistic synthesis with a fuzzy logic controller. \textit{International Journal of Man-Machine Studies}, 7(1), 1--13.
-\bibitem{shortliffe} Shortliffe, E.\,H. (1976). \textit{Computer-Based Medical Consultations: MYCIN}. Elsevier.
-\bibitem{holland} Holland, J.\,H. (1975). \textit{Adaptation in Natural and Artificial Systems}. University of Michigan Press.
-\bibitem{goldberg} Goldberg, D.\,E. (1989). \textit{Genetic Algorithms in Search, Optimization, and Machine Learning}. Addison-Wesley.
-\bibitem{yang} Yang, J. y Honavar, V. (1998). Feature subset selection using a genetic algorithm. \textit{IEEE Intelligent Systems}, 13(2), 44--49.
-\bibitem{varma} Varma, S. y Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. \textit{BMC Bioinformatics}, 7, 91.
-\bibitem{kaufman} Kaufman, S., Rosset, S., Perlich, C. y Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. \textit{ACM Transactions on Knowledge Discovery from Data}, 6(4), 15.
-\bibitem{rudin} Rudin, C. (2019). Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. \textit{Nature Machine Intelligence}, 1, 206--215.
-\bibitem{sklearn} Pedregosa, F. \textit{et al.} (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
-\bibitem{russell} Russell, S.\,J. y Norvig, P. (2020). \textit{Artificial Intelligence: A Modern Approach} (4.ª ed.). Pearson.
-\bibitem{geron} Géron, A. (2019). \textit{Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow} (2.ª ed.). O'Reilly Media.
-\bibitem{vazquez} Vázquez Sánchez, A.\,A. (2026). \textit{Material docente de la asignatura Inteligencia Artificial y Aprendizaje Automático}. Universidad de las Ciencias Informáticas.
-\end{thebibliography}}
+\section*{Referencias}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=1pt]
+\item Ahmad, T., Munir, A., Bhatti, S. H., Aftab, M. y Raza, M. A. (2017). Survival analysis of heart failure patients: A case study. \emph{PLoS ONE}, 12(7), e0181001.
+\item Chicco, D. y Jurman, G. (2020). Machine learning can predict survival of patients with heart failure from serum creatinine and ejection fraction alone. \emph{BMC Medical Informatics and Decision Making}, 20, 16.
+\item McDonagh, T. A. et al. (2021). 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. \emph{European Heart Journal}, 42(36), 3599–3726.
+\item Savarese, G. y Lund, L. H. (2017). Global public health burden of heart failure. \emph{Cardiac Failure Review}, 3(1), 7–11.
+\item Breiman, L. (2001). Random forests. \emph{Machine Learning}, 45, 5–32.
+\item Zadeh, L. A. (1965). Fuzzy sets. \emph{Information and Control}, 8(3), 338–353.
+\item Mamdani, E. H. y Assilian, S. (1975). An experiment in linguistic synthesis with a fuzzy logic controller. \emph{International Journal of Man-Machine Studies}, 7(1), 1–13.
+\item Shortliffe, E. H. (1976). \emph{Computer-Based Medical Consultations: MYCIN}. Elsevier.
+\item Holland, J. H. (1975). \emph{Adaptation in Natural and Artificial Systems}. University of Michigan Press.
+\item Goldberg, D. E. (1989). \emph{Genetic Algorithms in Search, Optimization, and Machine Learning}. Addison-Wesley.
+\item Yang, J. y Honavar, V. (1998). Feature subset selection using a genetic algorithm. \emph{IEEE Intelligent Systems}, 13(2), 44–49.
+\item Varma, S. y Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. \emph{BMC Bioinformatics}, 7, 91.
+\item Kaufman, S., Rosset, S., Perlich, C. y Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. \emph{ACM TKDD}, 6(4), 15.
+\item Rudin, C. (2019). Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. \emph{Nature Machine Intelligence}, 1, 206–215.
+\item Pedregosa, F. et al. (2011). Scikit-learn: Machine learning in Python. \emph{JMLR}, 12, 2825–2830.
+\item Russell, S. J. y Norvig, P. (2020). \emph{Artificial Intelligence: A Modern Approach} (4.ª ed.). Pearson.
+\item Géron, A. (2019). \emph{Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow} (2.ª ed.). O'Reilly Media.
+\end{enumerate}}
 \end{document}

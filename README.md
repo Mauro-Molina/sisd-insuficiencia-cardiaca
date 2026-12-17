@@ -4,9 +4,8 @@ Trabajo de Curso de **Inteligencia Artificial y Aprendizaje Automático**: Unive
 
 | | |
 |---|---|
-| **Equipo** | Mauro Molina Mazón (líder) · Lais Gómez Mollineda · Liz Judith Laborit García · Omar Serpa Prieto |
+| **Autor** | Mauro Molina Mazón |
 | **Grupo** | FTE |
-| **Profesor** | M.Sc. Angel Alberto Vazquez Sánchez |
 
 El sistema estima el riesgo de fallecimiento de un paciente con insuficiencia cardíaca y lo traduce en una **prioridad de seguimiento explicada**: *Rutina*, *Control cercano*, *Prioritaria* o *Crítica*. Integra tres áreas de la IA:
 
@@ -88,6 +87,7 @@ print(texto)
 │   ├── reglas.py             # Módulo 2B: motor de reglas (encadenamiento hacia adelante)
 │   ├── sistema.py            # integración y explicación por paciente
 │   └── experimentos.py       # reproduce todos los resultados del informe
+├── informe/                  # informe técnico (PDF + fuente LaTeX) y sus gráficas
 ├── notebooks/TC_Sistema_Soporte_Decision.ipynb
 ├── resultados/               # resultados.json, ag.json y figuras/
 ├── tests/test_sistema.py
