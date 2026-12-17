@@ -65,28 +65,28 @@ def fig_datos():
     guardar(fig, "figA_datos")
 
 
-def fig_fuga():
-    m1 = RES["modulo1"]
-    rob, fuga = m1["robustez_faltantes"], m1["fuga_time"]
-    cats = ["Sin «time»\n(honesto)", "Con «time»\n(fuga)", "10 % de\nfaltantes", "20 % de\nfaltantes"]
-    f1 = [rob["0%"]["f1"], fuga["f1_con_time"], rob["10%"]["f1"], rob["20%"]["f1"]]
-    auc = [rob["0%"]["roc_auc"], fuga["auc_con_time"], rob["10%"]["roc_auc"], rob["20%"]["roc_auc"]]
+def fig_preprocesamiento():
+    ef = RES["modulo1"]["efecto_preprocesamiento"]
+    cortos = {"Regresión logística": "Reg. log.", "SVM (RBF)": "SVM", "Random Forest": "Random\nForest",
+              "Extra Trees": "Extra\nTrees", "Gradient Boosting": "Gradient\nBoosting"}
+    nombres = list(ef)
     fig, ax = plt.subplots(figsize=(7, 2.5))
-    x, w = np.arange(4), 0.36
-    b1 = ax.bar(x - w / 2, f1, w, color=TEAL, label="F1")
-    b2 = ax.bar(x + w / 2, auc, w, color=NAVY, label="ROC-AUC")
-    b1[1].set_color("#E8A0A8"); b2[1].set_color(RED)
-    etiquetar(ax, b1); etiquetar(ax, b2)
-    ax.set_xticks(x, cats); ax.set_ylim(0.5, 1.0); ax.set_ylabel("Valor (CV 5×5)")
-    ax.set_title("Random Forest: la fuga infla las métricas; los huecos apenas las degradan")
-    ax.legend(frameon=False, ncol=2, loc="upper right")
-    guardar(fig, "figB_fuga")
+    x, w = np.arange(len(nombres)), 0.36
+    etiquetar(ax, ax.bar(x - w / 2, [ef[n]["f1_basico"] for n in nombres], w, color="#AEB6C2",
+                         label="Preprocesamiento básico"))
+    etiquetar(ax, ax.bar(x + w / 2, [ef[n]["f1_completo"] for n in nombres], w, color=TEAL,
+                         label="Preprocesamiento completo"))
+    ax.set_xticks(x, [cortos[n] for n in nombres]); ax.set_ylim(0.5, 0.72)
+    ax.set_ylabel("F1 medio (CV 5×5)")
+    ax.set_title("Efecto del preprocesamiento en cada modelo")
+    ax.legend(frameon=False, ncol=2, loc="upper left")
+    guardar(fig, "figB_preprocesamiento")
 
 
 def fig_holdout():
     ho = RES["modulo1"]["holdout"]
     cortos = {"Regresión logística": "Reg. log.", "SVM (RBF)": "SVM", "Random Forest": "RF",
-              "Gradient Boosting": "GB"}
+              "Extra Trees": "ET", "Gradient Boosting": "GB"}
     nombres = list(ho)
     fig, (a, b) = plt.subplots(1, 2, figsize=(7, 2.5), gridspec_kw={"width_ratios": [2, 1]})
     x, w = np.arange(len(nombres)), 0.36
@@ -103,9 +103,9 @@ def fig_holdout():
 
 def fig_ag():
     ho = RES["modulo3"]["holdout"]
-    claves = [("RF por defecto (11 variables, umbral 0,5)", GRAY, "Por defecto"),
-              ("RF de la búsqueda aleatoria", GOLD, "Búsqueda aleatoria"),
-              ("RF optimizado por el AG", GREEN, "Algoritmo genético")]
+    claves = [("Todas las variables (11)", GRAY, "Todas las variables"),
+              ("Búsqueda aleatoria", GOLD, "Búsqueda aleatoria"),
+              ("Algoritmo genético", GREEN, "Algoritmo genético")]
     metricas = [("f1", "F1"), ("recall", "Recall"), ("precision", "Precisión"), ("roc_auc", "ROC-AUC")]
     fig, ax = plt.subplots(figsize=(7, 2.5))
     x, w = np.arange(len(metricas)), 0.26
@@ -114,7 +114,7 @@ def fig_ag():
         etiquetar(ax, ax.bar(x + (k - 1) * w, vals, w, color=color,
                              label=f"{etiqueta} ({ho[clave]['n_variables']} var.)"))
     ax.set_xticks(x, [e for _, e in metricas]); ax.set_ylim(0.4, 0.9)
-    ax.set_title("Random Forest en el hold-out según la configuración")
+    ax.set_title(f"{RES['modulo3']['modelo']} en el hold-out según las variables usadas")
     ax.legend(frameon=False, ncol=3, loc="upper left", fontsize=7.5)
     guardar(fig, "figD_ag")
 
@@ -138,7 +138,7 @@ def fig_mortalidad():
               [f"Entrenamiento, fuera de partición (n = {tr['n']})",
                f"Hold-out (n = {ho['n']}; Crítica: n = {ho['pacientes_por_categoria'][3]})"],
               frameon=False, loc="upper left", fontsize=7.5)
-    ax.set_title("Mortalidad por categoría final del SSD")
+    ax.set_title("Mortalidad por categoría del SSD")
     guardar(fig, "figE_mortalidad")
 
 
@@ -168,6 +168,6 @@ def fig_decision():
 
 
 if __name__ == "__main__":
-    for f in (fig_datos, fig_fuga, fig_holdout, fig_ag, fig_mortalidad, fig_decision):
+    for f in (fig_datos, fig_preprocesamiento, fig_holdout, fig_ag, fig_mortalidad, fig_decision):
         f()
     print(f"Gráficas guardadas en {SALIDA}")

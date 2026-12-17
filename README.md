@@ -11,15 +11,14 @@ El sistema estima el riesgo de fallecimiento de un paciente con insuficiencia ca
 
 | Módulo | Técnica | Archivo |
 |---|---|---|
-| 1 · Núcleo predictivo | Pipeline de *scikit-learn* con imputación, tratamiento de atípicos, codificación y escalado. Compara 4 modelos (regresión logística, SVM, Random Forest y Gradient Boosting) con validación cruzada estratificada 5×5. | `src/sisd/preprocesamiento.py`, `src/sisd/modelos.py` |
-| 2 · Módulo explicativo | **(A)** Sistema de inferencia difusa Mamdani (*scikit-fuzzy*, 13 reglas): riesgo ML + fracción de eyección + creatinina → prioridad 0–100. **(B)** Capa de reglas de producción con encadenamiento hacia adelante: señales de alarma y calidad de los datos. | `src/sisd/difuso.py`, `src/sisd/reglas.py` |
-| 3 · Motor de mejora | **Algoritmo genético desde cero.** Selecciona variables, hiperparámetros del Random Forest y umbral de decisión; la aptitud es el F1 de validación cruzada. Se compara con una búsqueda aleatoria con el mismo presupuesto. | `src/sisd/genetico.py` |
+| 1 · Núcleo predictivo | Pipeline de *scikit-learn*: dos variables clínicas derivadas (creatinina/FE y \|sodio − 140\|), imputación, winsorización, transformación de Yeo-Johnson, escalado y codificación. Compara 5 modelos (regresión logística, SVM, Random Forest, Extra Trees y Gradient Boosting) con validación cruzada estratificada 5×5 y **elige automáticamente el de mayor F1**. | `src/sisd/preprocesamiento.py`, `src/sisd/modelos.py` |
+| 2 · Módulo explicativo | **Sistema de inferencia difusa Mamdani** (*scikit-fuzzy*, 13 reglas): riesgo ML + fracción de eyección + creatinina → prioridad 0–100 y una de cuatro categorías con su acción. | `src/sisd/difuso.py` |
+| 3 · Motor de mejora | **Algoritmo genético desde cero para la selección de variables** del modelo elegido; la aptitud es el F1 de validación cruzada. Se compara con una búsqueda aleatoria con el mismo presupuesto. | `src/sisd/genetico.py` |
 | Integración | Orquesta los tres módulos y genera el informe para cada paciente. | `src/sisd/sistema.py` |
 
 ```
-datos clínicos ─► [M1] Random Forest (configurado por el AG del M3) ─► P(fallecimiento)
-               ─► [M2A] sistema difuso (+ FE, creatinina) ─► prioridad 0–100
-               ─► [M2B] reglas expertas (alarmas, datos faltantes) ─► categoría final + explicación
+datos clínicos ─► [M1] modelo elegido por el F1, con las variables que eligió el AG del M3 ─► P(fallecimiento)
+               ─► [M2] sistema difuso (+ FE, creatinina) ─► prioridad 0–100 ─► categoría + acción + explicación
 ```
 
 ## Datos
@@ -46,7 +45,7 @@ PYTHONPATH=src python -m sisd.experimentos
 PYTHONPATH=src python -m sisd.experimentos --rapido
 
 # 2) Pruebas unitarias
-pytest -q
+pytest -q                     # 12 pruebas
 
 # 3) Recorrido guiado
 jupyter notebook notebooks/TC_Sistema_Soporte_Decision.ipynb
@@ -64,8 +63,10 @@ import json
 
 X, y = cargar_datos()
 Xtr, Xte, ytr, yte = particion(X, y)
-cromosoma = json.load(open("resultados/ag.json"))["mejor"]     # configuración hallada por el AG
-sistema = SistemaSoporteDecision(cromosoma=cromosoma).entrenar(Xtr, ytr)
+res = json.load(open("resultados/resultados.json"))
+modelo = res["modulo1"]["mejor_modelo"]                  # elegido por las métricas
+cromosoma = json.load(open("resultados/ag.json"))["mejor"]   # variables elegidas por el AG
+sistema = SistemaSoporteDecision(modelo, cromosoma=cromosoma).entrenar(Xtr, ytr)
 
 paciente = {"age": 72, "anaemia": 1, "creatinine_phosphokinase": 250, "diabetes": 0,
             "ejection_fraction": 25, "high_blood_pressure": 1, "platelets": 240000,
@@ -80,11 +81,10 @@ print(texto)
 ├── data/heart_failure_clinical_records.csv
 ├── src/sisd/
 │   ├── datos.py              # carga, partición, atípicos, simulación de faltantes
-│   ├── preprocesamiento.py   # ColumnTransformer (imputación, log1p, winsorización, escalado, one-hot)
-│   ├── modelos.py            # Módulo 1: modelos, CV 5×5, métricas
-│   ├── genetico.py           # Módulo 3: algoritmo genético y búsqueda aleatoria
-│   ├── difuso.py             # Módulo 2A: sistema difuso Mamdani
-│   ├── reglas.py             # Módulo 2B: motor de reglas (encadenamiento hacia adelante)
+│   ├── preprocesamiento.py   # variables derivadas, imputación, winsorización, Yeo-Johnson, one-hot
+│   ├── modelos.py            # Módulo 1: 5 modelos, CV 5×5, métricas y elección del mejor
+│   ├── genetico.py           # Módulo 3: AG de selección de variables y búsqueda aleatoria
+│   ├── difuso.py             # Módulo 2: sistema difuso Mamdani
 │   ├── sistema.py            # integración y explicación por paciente
 │   └── experimentos.py       # reproduce todos los resultados del informe
 ├── informe/                  # informe técnico (PDF + fuente LaTeX) y sus gráficas
@@ -98,12 +98,13 @@ print(texto)
 
 | | F1 | Recall | ROC-AUC |
 |---|---|---|---|
-| Mejor modelo base, CV 5×5 (Random Forest / Regresión logística) | 0,653 / 0,654 | 0,684 / 0,725 | 0,784 / 0,786 |
-| RF por defecto (11 variables), *hold-out* | 0,619 | 0,684 | 0,791 |
-| **RF optimizado por el AG** (edad, FE, creatinina; umbral 0,45), *hold-out* | **0,636** | **0,737** | **0,809** |
+| Random Forest (elegido por mayor F1), 13 variables, CV 5×5 | 0,662 | 0,678 | 0,792 |
+| Random Forest con las 11 variables clínicas, *hold-out* | 0,600 | 0,632 | 0,792 |
+| **Random Forest con las variables del AG** (edad, FE, creatinina), *hold-out* | **0,714** | **0,789** | **0,805** |
 
-- **Algoritmo genético frente a búsqueda aleatoria:** con 234 evaluaciones cada uno, el AG alcanza una aptitud de 0,671 y la búsqueda aleatoria de 0,641.
-- **Categorías del sistema** (predicciones fuera de partición, n = 239): la mortalidad observada crece de forma monótona, 9,7 % → 39,0 % → 58,8 % → 72,5 %.
+- **Preprocesamiento:** las variables derivadas y la transformación de Yeo-Johnson suben el F1 del Random Forest de 0,646 a 0,662 en validación cruzada (Extra Trees: 0,618 → 0,658).
+- **Algoritmo genético:** en 141 evaluaciones encuentra edad, FE y creatinina (aptitud 0,669). La búsqueda aleatoria, con el mismo presupuesto, llega al mismo subconjunto.
+- **Categorías del sistema** (predicciones fuera de partición, n = 239): la mortalidad observada crece de forma monótona, 11,5 % → 44,8 % → 55,0 % → 69,2 %.
 
 ## Aviso
 

@@ -30,10 +30,13 @@ VARIABLE_FUGA = "time"
 CONTINUAS = ["age", "creatinine_phosphokinase", "ejection_fraction",
              "platelets", "serum_creatinine", "serum_sodium"]
 BINARIAS = ["anaemia", "diabetes", "high_blood_pressure", "sex", "smoking"]
-CARACTERISTICAS = CONTINUAS + BINARIAS          # 11 predictores
+CARACTERISTICAS = CONTINUAS + BINARIAS          # 11 predictores clínicos originales
 
-# Variables con distribución muy asimétrica: se transforman con log1p
-ASIMETRICAS = ["creatinine_phosphokinase", "serum_creatinine", "platelets"]
+# Variables derivadas (ingeniería de características, ver preprocesamiento.py):
+# * creatinina / FE: combina la función renal y la cardíaca en un solo índice;
+# * |sodio − 140|: distancia a la natremia normal (hipo- o hipernatremia).
+DERIVADAS = ["creatinine_ef_ratio", "sodium_deviation"]
+CANDIDATAS = CARACTERISTICAS + DERIVADAS        # 13 variables del modelo completo (Módulo 1)
 
 NOMBRES_ES = {
     "age": "edad", "anaemia": "anemia",
@@ -42,6 +45,7 @@ NOMBRES_ES = {
     "high_blood_pressure": "hipertensión", "platelets": "plaquetas",
     "serum_creatinine": "creatinina sérica", "serum_sodium": "sodio sérico",
     "sex": "sexo (1 = hombre)", "smoking": "fumador",
+    "creatinine_ef_ratio": "creatinina / FE", "sodium_deviation": "|sodio − 140|",
 }
 
 

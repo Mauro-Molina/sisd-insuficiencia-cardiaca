@@ -20,15 +20,15 @@ from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .datos import (CARACTERISTICAS, CONTINUAS, NOMBRES_ES, RAIZ, RUTA_DATOS,
+from .datos import (CANDIDATAS, CARACTERISTICAS, CONTINUAS, NOMBRES_ES, RAIZ, RUTA_DATOS,
                     SEMILLA, VARIABLE_FUGA, atipicos_iqr, cargar_datos, inyectar_faltantes,
                     particion)
 from .difuso import NOMBRES_CATEGORIAS, SistemaDifuso
 from .genetico import (ConfigAG, algoritmo_genetico, busqueda_aleatoria, cromosoma_por_defecto,
                        decodificar, describir)
 from .modelos import (NOMBRES_MODELOS, comparar_modelos, construir_pipeline, crear_clasificador,
-                      metricas_holdout, validacion_cruzada)
-from .preprocesamiento import construir_preprocesador
+                      metricas_holdout, seleccionar_mejor, validacion_cruzada)
+from .preprocesamiento import IngenieriaVariables, construir_preprocesador
 from .sistema import SistemaSoporteDecision, metricas_decision
 
 matplotlib.use("Agg")
@@ -85,15 +85,23 @@ def exploracion(X, y):
 
 # =========================================================== Módulo 1
 def modulo1(X, y, Xtr, ytr, Xte, yte):
-    print("\n[2] Módulo 1: comparación de modelos (CV estratificada 5×5)")
-    tabla, crudos = comparar_modelos(Xtr, ytr)
+    print("\n[2] Módulo 1: preprocesamiento y comparación de modelos (CV estratificada 5×5)")
+    tabla, crudos = comparar_modelos(Xtr, ytr, version="completo")
+    tabla_basico, _ = comparar_modelos(Xtr, ytr, version="basico")
     print(tabla[["f1", "f1_std", "recall", "precision", "balanced_accuracy", "roc_auc"]].round(3))
+    mejor = seleccionar_mejor(tabla)
+    print(f"    Modelo elegido por las métricas (mayor F1 medio): {mejor}")
+    mejora = {n: {"f1_basico": tabla_basico.loc[n, "f1"], "f1_completo": tabla.loc[n, "f1"],
+                  "auc_basico": tabla_basico.loc[n, "roc_auc"], "auc_completo": tabla.loc[n, "roc_auc"]}
+              for n in NOMBRES_MODELOS}
+    print("    Efecto del preprocesamiento (F1 básico → completo): " +
+          ", ".join(f"{n} {v['f1_basico']:.3f}→{v['f1_completo']:.3f}" for n, v in mejora.items()))
     holdout = {}
     for nombre in NOMBRES_MODELOS:
         pipe = construir_pipeline(nombre).fit(Xtr, ytr)
         holdout[nombre] = metricas_holdout(yte, pipe.predict_proba(Xte)[:, 1])
 
-    plt.figure(figsize=(6.2, 2.9))
+    plt.figure(figsize=(6.2, 3.1))
     plt.boxplot([crudos[n]["f1"] for n in NOMBRES_MODELOS], tick_labels=NOMBRES_MODELOS,
                 vert=False, patch_artist=True, boxprops={"facecolor": "#DCE6F5"},
                 medianprops={"color": AZUL, "lw": 2})
@@ -103,40 +111,41 @@ def modulo1(X, y, Xtr, ytr, Xte, yte):
 
     # Experimento de fuga de información: ¿qué pasa si se usa «time»?
     df = pd.read_csv(RUTA_DATOS)
-    Xfuga = df[CARACTERISTICAS + [VARIABLE_FUGA]]
-    tr_idx = Xtr.index
+    Xfuga = df.loc[Xtr.index, CARACTERISTICAS + [VARIABLE_FUGA]]
     pipe_fuga = Pipeline([
+        ("derivadas", IngenieriaVariables()),
         ("preprocesar", ColumnTransformer([
-            ("base", construir_preprocesador(CARACTERISTICAS), CARACTERISTICAS),
+            ("base", construir_preprocesador(CANDIDATAS), CANDIDATAS),
             ("tiempo", StandardScaler(), [VARIABLE_FUGA])])),
-        ("modelo", crear_clasificador("Random Forest"))])
-    cv_fuga = validacion_cruzada(pipe_fuga, Xfuga.loc[tr_idx], ytr)
+        ("modelo", crear_clasificador(mejor))])
+    cv_fuga = validacion_cruzada(pipe_fuga, Xfuga, ytr)
     fuga = {"f1_con_time": cv_fuga["f1"].mean(), "auc_con_time": cv_fuga["roc_auc"].mean()}
     print(f"    Con la variable de fuga «time»: F1 = {fuga['f1_con_time']:.3f}, "
           f"AUC = {fuga['auc_con_time']:.3f} (inflado, no utilizable)")
 
-    # Robustez ante datos faltantes simulados (10 % MCAR en variables continuas)
+    # Robustez ante datos faltantes simulados (MCAR en variables continuas)
     robustez = {}
     for p in (0.0, 0.10, 0.20):
         Xm = inyectar_faltantes(Xtr, p, semilla=1) if p else Xtr
-        cv = validacion_cruzada(construir_pipeline("Random Forest"), Xm, ytr)
+        cv = validacion_cruzada(construir_pipeline(mejor), Xm, ytr)
         robustez[f"{int(p * 100)}%"] = {"f1": cv["f1"].mean(), "roc_auc": cv["roc_auc"].mean()}
-    resumen = {k: round(v["f1"], 3) for k, v in robustez.items()}
-    print(f"    Robustez a faltantes (F1): {resumen}")
+    print(f"    Robustez a faltantes (F1): { {k: round(v['f1'], 3) for k, v in robustez.items()} }")
 
-    return {"cv": tabla.reset_index().to_dict(orient="records"), "holdout": holdout,
+    return {"cv": tabla.reset_index().to_dict(orient="records"),
+            "cv_basico": tabla_basico.reset_index().to_dict(orient="records"),
+            "mejor_modelo": mejor, "efecto_preprocesamiento": mejora, "holdout": holdout,
             "fuga_time": fuga, "robustez_faltantes": robustez}
 
 
 # =========================================================== Módulo 3
-def modulo3(Xtr, ytr, Xte, yte, rapido):
-    print("\n[3] Módulo 3: algoritmo genético (selección de variables + hiperparámetros + umbral)")
+def modulo3(Xtr, ytr, Xte, yte, modelo, rapido):
+    print(f"\n[3] Módulo 3: algoritmo genético para la selección de variables ({modelo})")
     ruta = SALIDA / "ag.json"
-    if rapido and ruta.exists():
-        guardado = json.loads(ruta.read_text())
+    guardado = json.loads(ruta.read_text()) if rapido and ruta.exists() else None
+    if guardado and guardado["config"].get("modelo") == modelo:
         print("    (reutilizando resultados/ag.json)")
     else:
-        cfg = ConfigAG()
+        cfg = ConfigAG(modelo=modelo)
         mejor, historia, ev = algoritmo_genetico(Xtr, ytr, cfg)
         rs_mejor, curva, ev_rs = busqueda_aleatoria(Xtr, ytr, ev.evaluaciones, cfg)
         top = sorted(ev.cache.items(), key=lambda kv: -kv[1]["aptitud"])[:20]
@@ -152,32 +161,31 @@ def modulo3(Xtr, ytr, Xte, yte, rapido):
         ruta.write_text(json.dumps(redondear(guardado), indent=1))
 
     mejor = np.array(guardado["mejor"])
-    variables, hiper, umbral = decodificar(mejor)
-    print(f"    Mejor: {describir(mejor)} → F1 CV {guardado['detalle_mejor']['f1']:.3f}")
+    variables = decodificar(mejor)
+    print(f"    Mejor: {variables} → F1 CV {guardado['detalle_mejor']['f1']:.3f}")
 
     # Evaluación final en el hold-out (nunca visto por el AG)
     comparacion = {}
-    for etiqueta, crom in (("RF por defecto (11 variables, umbral 0,5)", cromosoma_por_defecto()),
-                           ("RF optimizado por el AG", mejor),
-                           ("RF de la búsqueda aleatoria", np.array(guardado["aleatoria"]["mejor"]))):
-        v, h, u = decodificar(crom)
-        pipe = construir_pipeline("Random Forest", v, **h).fit(Xtr[v], ytr)
-        comparacion[etiqueta] = {**metricas_holdout(yte, pipe.predict_proba(Xte[v])[:, 1], u),
-                                 "n_variables": len(v), "umbral": u}
+    for etiqueta, crom in (("Todas las variables (11)", cromosoma_por_defecto()),
+                           ("Búsqueda aleatoria", np.array(guardado["aleatoria"]["mejor"])),
+                           ("Algoritmo genético", mejor)):
+        v = decodificar(crom)
+        pipe = construir_pipeline(modelo, v).fit(Xtr, ytr)
+        comparacion[etiqueta] = {**metricas_holdout(yte, pipe.predict_proba(Xte)[:, 1]),
+                                 "n_variables": len(v), "variables": v}
     for k, m in comparacion.items():
         print(f"    Hold-out · {k}: F1 {m['f1']:.3f}, recall {m['recall']:.3f}, AUC {m['roc_auc']:.3f}")
 
-    # Frecuencia de cada variable entre los 20 mejores individuos
     frecuencia = {c: float(np.mean([t["cromosoma"][i] for t in guardado["top20"]]))
                   for i, c in enumerate(CARACTERISTICAS)}
 
     hist = pd.DataFrame(guardado["historia"])
     curva = pd.DataFrame(guardado["aleatoria"]["curva"])
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.2), gridspec_kw={"width_ratios": [1.25, 1]})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.4), gridspec_kw={"width_ratios": [1.25, 1]})
     a1.plot(hist["evaluaciones"], hist["mejor"], "-o", ms=3, color=AZUL, label="AG: mejor")
     a1.plot(hist["evaluaciones"], hist["media"], "--", color=AZUL, alpha=0.6, label="AG: media de la población")
     a1.step(curva["evaluaciones"], curva["mejor"], where="post", color=NARANJA, label="Búsqueda aleatoria: mejor")
-    a1.axhline(guardado["defecto"]["aptitud"], color=GRIS, ls=":", label="Configuración por defecto")
+    a1.axhline(guardado["defecto"]["aptitud"], color=GRIS, ls=":", label="Todas las variables")
     a1.set_xlabel("Evaluaciones de la aptitud (mismo presupuesto)")
     a1.set_ylabel("Aptitud = F1 − 0,003·n.º variables")
     a1.set_title("Módulo 3 · Convergencia del algoritmo genético")
@@ -189,7 +197,7 @@ def modulo3(Xtr, ytr, Xte, yte, rapido):
     a2.set_title("Variables seleccionadas (oscuro = mejor individuo)")
     plt.tight_layout()
     guardar("ag_convergencia.png")
-    return {"mejor": describir(mejor), "detalle_mejor": guardado["detalle_mejor"],
+    return {"modelo": modelo, "mejor": describir(mejor), "detalle_mejor": guardado["detalle_mejor"],
             "defecto": guardado["defecto"],
             "aleatoria": {**describir(np.array(guardado["aleatoria"]["mejor"])),
                           **guardado["aleatoria"]["detalle"]},
@@ -233,21 +241,21 @@ def modulo2_figuras():
 
 
 # ========================================================= Integración
-def integracion(X, y, Xtr, ytr, Xte, yte, cromosoma):
-    print("\n[5] Sistema integrado (ML + difuso + reglas)")
-    sistema = SistemaSoporteDecision(cromosoma=np.array(cromosoma)).entrenar(Xtr, ytr)
+def integracion(X, y, Xtr, ytr, Xte, yte, modelo, cromosoma):
+    print("\n[5] Sistema integrado (ML + sistema difuso)")
+    sistema = SistemaSoporteDecision(modelo, cromosoma=np.array(cromosoma)).entrenar(Xtr, ytr)
 
     # (a) Predicciones fuera de partición sobre el entrenamiento (n = 239)
-    v = sistema.variables
-    oof = cross_val_predict(construir_pipeline("Random Forest", v, **sistema.hiper), Xtr[v], ytr,
+    oof = cross_val_predict(construir_pipeline(modelo, sistema.variables), Xtr[CARACTERISTICAS], ytr,
                             cv=StratifiedKFold(5, shuffle=True, random_state=SEMILLA),
                             method="predict_proba")[:, 1]
     resultados = {}
     for nombre, Xs, ys, riesgos in (("entrenamiento_oof", Xtr, ytr, oof),
                                     ("prueba", Xte, yte, sistema.riesgo(Xte))):
         L = sistema.decidir_lote(Xs, riesgos)
-        tabla = pd.crosstab(L["categoria_final"], ys).reindex(range(4), fill_value=0)
+        tabla = pd.crosstab(L["categoria"], ys).reindex(range(4), fill_value=0)
         tasa = (tabla[1] / tabla.sum(axis=1)).fillna(0)
+        control = L["categoria"] >= 1
         resultados[nombre] = {
             "n": len(ys),
             "pacientes_por_categoria": tabla.sum(axis=1).tolist(),
@@ -255,26 +263,21 @@ def integracion(X, y, Xtr, ytr, Xte, yte, cromosoma):
             "tasa_evento_por_categoria": tasa.tolist(),
             "auc_riesgo_ml": roc_auc_score(ys, L["riesgo_ml"]),
             "auc_prioridad_difusa": roc_auc_score(ys, L["prioridad"]),
-            "auc_categoria_final": roc_auc_score(ys, L["categoria_final"]),
             "ml_umbral": metricas_decision(ys, L["alerta_ml"]),
-            "sistema_prioritaria_o_mas": metricas_decision(ys, L["categoria_final"] >= 2),
-            "sistema_control_o_mas": metricas_decision(ys, L["categoria_final"] >= 1),
+            "sistema_prioritaria_o_mas": metricas_decision(ys, L["categoria"] >= 2),
+            "sistema_control_o_mas": metricas_decision(ys, control),
             # ML con un umbral que genera la MISMA carga de trabajo que «control o más»
             "ml_misma_carga_que_control": metricas_decision(
-                ys, L["riesgo_ml"] >= np.quantile(L["riesgo_ml"], 1 - (L["categoria_final"] >= 1).mean())),
-            "ajustados_por_reglas": int(L["ajustado"].sum()),
-            "eventos_en_ajustados": int(ys[L["ajustado"]].sum()),
-            "vpn_rutina": float(1 - ys[L["categoria_final"] == 0].mean()),
-            "cambios_difuso_vs_final": int((L["categoria_difusa"] != L["categoria_final"]).sum()),
+                ys, L["riesgo_ml"] >= np.quantile(L["riesgo_ml"], 1 - control.mean())),
+            "vpn_rutina": float(1 - ys[L["categoria"] == 0].mean()),
         }
         if nombre == "entrenamiento_oof":
             L_oof, y_oof = L, ys
         print(f"    {nombre}: pacientes/categoría {resultados[nombre]['pacientes_por_categoria']}, "
-              f"tasa de eventos {np.round(tasa.values, 2).tolist()}, "
+              f"tasa de eventos {np.round(tasa.values, 3).tolist()}, "
               f"AUC ML {resultados[nombre]['auc_riesgo_ml']:.3f} vs prioridad "
               f"{resultados[nombre]['auc_prioridad_difusa']:.3f}")
 
-    # Figura: tasa de eventos por categoría (entrenamiento OOF + prueba)
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.2), gridspec_kw={"width_ratios": [1, 1.2]})
     ancho = 0.38
     xs = np.arange(4)
@@ -289,10 +292,10 @@ def integracion(X, y, Xtr, ytr, Xte, yte, cromosoma):
     a1.text(3.45, y.mean() * 100 + 1.5, "prevalencia", fontsize=7, color=GRIS, ha="right")
     a1.set_xticks(xs, NOMBRES_CATEGORIAS)
     a1.set_ylabel("% de pacientes que fallecen")
-    a1.set_title("Mortalidad observada por categoría final")
+    a1.set_title("Mortalidad observada por categoría")
     a1.legend(fontsize=7, loc="upper left")
     for c in range(4):
-        sel = L_oof["categoria_final"] == c
+        sel = L_oof["categoria"] == c
         a2.scatter(L_oof.loc[sel, "riesgo_ml"], L_oof.loc[sel, "prioridad"], s=14,
                    color=COLORES_CAT[c], label=NOMBRES_CATEGORIAS[c], alpha=0.8,
                    edgecolors=np.where(y_oof[sel] == 1, "k", "none"), linewidths=0.8)
@@ -301,7 +304,7 @@ def integracion(X, y, Xtr, ytr, Xte, yte, cromosoma):
     a2.set_xlabel("Riesgo ML (probabilidad)")
     a2.set_ylabel("Prioridad difusa")
     a2.set_title("Del riesgo ML a la prioridad (borde negro = fallece)")
-    a2.legend(fontsize=7, title="Categoría final", title_fontsize=7)
+    a2.legend(fontsize=7, title="Categoría", title_fontsize=7)
     plt.tight_layout()
     guardar("sistema_categorias.png")
 
@@ -309,24 +312,21 @@ def integracion(X, y, Xtr, ytr, Xte, yte, cromosoma):
     casos = {}
     L = sistema.decidir_lote(Xte)
     elegidos = {
-        "ajustado_por_reglas": L.index[L["ajustado"]].tolist()[:1],
-        "critico": L.index[L["categoria_final"] == 3].tolist()[:1],
-        "discrepancia_ml_difuso": L.index[(L["riesgo_ml"] < 0.4) & (L["categoria_final"] >= 1)].tolist()[:1],
+        "critico": L.index[L["categoria"] == 3].tolist()[:1],
+        "discrepancia_ml_difuso": L.index[(L["riesgo_ml"] < 0.4) & (L["categoria"] >= 1)].tolist()[:1],
     }
     for etiqueta, idx in elegidos.items():
         if idx:
-            texto, d = sistema.informe_paciente(Xte.loc[idx[0]])
+            texto, _ = sistema.informe_paciente(Xte.loc[idx[0]])
             casos[etiqueta] = {"paciente": Xte.loc[idx[0]].to_dict(), "fallece": int(yte.loc[idx[0]]),
                                "informe": texto}
-    # Caso con datos faltantes (FE ausente)
-    p = Xte.iloc[0].copy().astype(float)
+    p = Xte.iloc[0].copy().astype(float)          # caso con la FE ausente
     p["ejection_fraction"] = np.nan
-    texto, _ = sistema.informe_paciente(p)
-    casos["fe_ausente"] = {"paciente": p.to_dict(), "informe": texto}
+    casos["fe_ausente"] = {"paciente": p.to_dict(), "informe": sistema.informe_paciente(p)[0]}
     for k, c in casos.items():
         print(f"\n    --- Caso «{k}» ---\n" + "\n".join("    " + linea for linea in c["informe"].splitlines()))
-    return {"evaluacion": resultados, "casos": casos,
-            "variables": sistema.variables, "hiper": sistema.hiper, "umbral": sistema.umbral}
+    return {"evaluacion": resultados, "casos": casos, "modelo": modelo,
+            "variables": sistema.variables, "umbral": sistema.umbral}
 
 
 def main():
@@ -338,9 +338,10 @@ def main():
     Xtr, Xte, ytr, yte = particion(X, y)
     res = {"datos": exploracion(X, y)}
     res["modulo1"] = modulo1(X, y, Xtr, ytr, Xte, yte)
-    res["modulo3"] = modulo3(Xtr, ytr, Xte, yte, args.rapido)
+    modelo = res["modulo1"]["mejor_modelo"]
+    res["modulo3"] = modulo3(Xtr, ytr, Xte, yte, modelo, args.rapido)
     modulo2_figuras()
-    res["integracion"] = integracion(X, y, Xtr, ytr, Xte, yte, res["modulo3"]["cromosoma"])
+    res["integracion"] = integracion(X, y, Xtr, ytr, Xte, yte, modelo, res["modulo3"]["cromosoma"])
     (SALIDA / "resultados.json").write_text(json.dumps(redondear(res), indent=1, ensure_ascii=False))
     print(f"\nResultados guardados en {SALIDA}")
 

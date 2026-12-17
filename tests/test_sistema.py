@@ -12,9 +12,8 @@ from sisd.datos import CARACTERISTICAS, cargar_datos, inyectar_faltantes, partic
 from sisd.difuso import SistemaDifuso, categoria  # noqa: E402
 from sisd.genetico import (N_BITS, ConfigAG, cromosoma_aleatorio, cromosoma_por_defecto,  # noqa: E402
                            cruce_uniforme, decodificar, mutar)
-from sisd.modelos import construir_pipeline  # noqa: E402
-from sisd.preprocesamiento import Winsorizador  # noqa: E402
-from sisd.reglas import motor_inferencia  # noqa: E402
+from sisd.modelos import construir_pipeline, seleccionar_mejor  # noqa: E402
+from sisd.preprocesamiento import IngenieriaVariables, Winsorizador  # noqa: E402
 from sisd.sistema import SistemaSoporteDecision  # noqa: E402
 
 
@@ -40,11 +39,27 @@ def test_winsorizador_recorta():
     assert w.transform([[1000]])[0, 0] <= 90
 
 
+def test_variables_derivadas():
+    X = pd.DataFrame({"serum_creatinine": [1.5, np.nan], "ejection_fraction": [30, 40],
+                      "serum_sodium": [130, 145]})
+    Z = IngenieriaVariables().fit_transform(X)
+    assert Z.loc[0, "creatinine_ef_ratio"] == pytest.approx(0.05)
+    assert Z.loc[1, "sodium_deviation"] == 5
+    assert np.isnan(Z.loc[1, "creatinine_ef_ratio"])        # el hueco se imputa después
+
+
 def test_pipeline_tolera_faltantes(datos):
     Xtr, Xte, ytr, _ = datos
-    pipe = construir_pipeline("Random Forest").fit(inyectar_faltantes(Xtr, 0.2), ytr)
-    prob = pipe.predict_proba(inyectar_faltantes(Xte, 0.2))[:, 1]
-    assert np.all((prob >= 0) & (prob <= 1))
+    for version in ("basico", "completo"):
+        pipe = construir_pipeline("Random Forest", version=version).fit(inyectar_faltantes(Xtr, 0.2), ytr)
+        prob = pipe.predict_proba(inyectar_faltantes(Xte, 0.2))[:, 1]
+        assert np.all((prob >= 0) & (prob <= 1))
+
+
+def test_seleccion_del_mejor_modelo():
+    tabla = pd.DataFrame({"f1": [0.60, 0.6501, 0.6504], "roc_auc": [0.9, 0.78, 0.80]},
+                         index=["A", "B", "C"])
+    assert seleccionar_mejor(tabla) == "C"          # empate en F1 a 3 decimales: decide el AUC
 
 
 def test_cromosomas_validos():
@@ -54,9 +69,8 @@ def test_cromosomas_validos():
         a, b = cromosoma_aleatorio(rng), cromosoma_aleatorio(rng)
         h1, h2 = cruce_uniforme(a, b, rng)
         for h in (mutar(h1, cfg, rng), mutar(h2, cfg, rng)):
-            variables, hiper, umbral = decodificar(h)
-            assert 1 <= len(variables) <= N_BITS and 0 < umbral < 1
-    assert len(decodificar(cromosoma_por_defecto())[0]) == len(CARACTERISTICAS)
+            assert len(h) == N_BITS and 1 <= len(decodificar(h)) <= N_BITS
+    assert decodificar(cromosoma_por_defecto()) == CARACTERISTICAS
 
 
 def test_difuso_monotono_en_riesgo():
@@ -83,25 +97,20 @@ def test_difuso_cobertura_completa():
                 assert activas and activas[0][1] >= 0.2
 
 
-def test_reglas_elevan_y_explican():
-    paciente = {"age": 80, "anaemia": 1, "ejection_fraction": 18, "serum_creatinine": 1.0,
-                "serum_sodium": 135}
-    r = motor_inferencia(paciente, categoria_difusa=0)
-    assert r["categoria_final"] == 2                     # 2 alarmas → prioritaria
-    assert any(t.startswith("E7") for t in r["traza"])
-
-
-def test_reglas_revision_manual():
-    paciente = {"age": 60, "anaemia": 0, "ejection_fraction": np.nan, "serum_creatinine": 1.0,
-                "serum_sodium": 137}
-    r = motor_inferencia(paciente, categoria_difusa=0)
-    assert r["revision_manual"] and r["categoria_final"] >= 1
-
-
 def test_sistema_extremo_a_extremo(datos):
     Xtr, Xte, ytr, _ = datos
-    s = SistemaSoporteDecision().entrenar(Xtr, ytr)
+    variables = ["age", "ejection_fraction", "serum_creatinine", "creatinine_ef_ratio"]
+    s = SistemaSoporteDecision(variables=variables).entrenar(Xtr, ytr)
     texto, d = s.informe_paciente(Xte.iloc[0])
-    assert "CATEGORÍA FINAL" in texto and 0 <= d["prioridad"] <= 100
+    assert "CATEGORÍA" in texto and 0 <= d["prioridad"] <= 100
     lote = s.decidir_lote(Xte.head(10))
     assert isinstance(lote, pd.DataFrame) and len(lote) == 10
+
+
+def test_sistema_avisa_dato_ausente(datos):
+    Xtr, Xte, ytr, _ = datos
+    s = SistemaSoporteDecision(variables=["age", "ejection_fraction", "serum_creatinine"]).entrenar(Xtr, ytr)
+    paciente = Xte.iloc[0].astype(float).copy()
+    paciente["ejection_fraction"] = np.nan
+    texto, d = s.informe_paciente(paciente)
+    assert d["datos_imputados"] and "Aviso" in texto

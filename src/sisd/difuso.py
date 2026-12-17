@@ -1,4 +1,4 @@
-"""Módulo 2A · Sistema de inferencia difusa (Mamdani) con scikit-fuzzy.
+"""Módulo 2 · Sistema de inferencia difusa (Mamdani) con scikit-fuzzy.
 
 Interpreta la probabilidad de fallecimiento que estima el modelo de ML junto
 con dos marcadores clínicos que la literatura identifica como los más
